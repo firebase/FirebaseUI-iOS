@@ -300,11 +300,13 @@ Set fonts, text field and button styling for every screen in the auth sheet. Uns
 AuthPickerView {
   HomeView()
 }
-.authTypography(AuthTypography(fontName: "Poppins-Regular"))
+.authTypography(AuthTypography(fontName: "AvenirNext-Regular"))
 .authTextFieldStyle(AuthTextFieldStyle(tint: .indigo, cornerRadius: 12))
 .authCTAButtonStyle(AuthCTAButtonStyle(backgroundColor: .indigo, contentColor: .white, shape: .capsule))
 .environment(authService)
 ```
+
+Chain `.pickerContent`, `.pickerDestination` and `.signedInContent` directly on `AuthPickerView`, before theming or `.reauthContent`. Those return a plain `View`, which has no slot modifiers.
 
 Apply the same typography to your own views inside the auth flow with `.authFont(_:weight:)`:
 
@@ -353,7 +355,9 @@ AuthPickerView { authenticatedApp }
       }
       if state.isEmailSignInEnabled {
         Button("Sign in with email", action: state.goToEmailSignIn)
-        Button("Create account", action: state.goToEmailSignUp)
+        if authService.allowNewEmailAccounts {
+          Button("Create account", action: state.goToEmailSignUp)
+        }
       }
     }
   }
@@ -377,7 +381,7 @@ AuthPickerView { authenticatedApp }
 
 ### Screen Content Slots
 
-Each built-in screen has a `*Screen` view that keeps the screen's logic (validation, sending codes, signing in, error reporting) and passes its content a state value with input bindings, actions, `isValid`, `isLoading` and a localized `errorMessage`. A matching `Default*Content` view draws the stock markup, so you can reuse it for some states.
+The sign-in and MFA screens each have a `*Screen` view that keeps the screen's logic (validation, sending codes, signing in) and passes its content a state value with actions, `isLoading` and a localized `errorMessage`, plus input bindings and `isValid` where the screen takes input. A matching `Default*Content` view draws the stock markup, so you can reuse it for some states.
 
 | Screen | Default content |
 |--------|-----------------|
@@ -389,11 +393,10 @@ Each built-in screen has a `*Screen` view that keeps the screen's logic (validat
 | `MFAEnrolmentScreen` | `DefaultMFAEnrolmentContent` |
 | `MFAResolutionScreen` | `DefaultMFAResolutionContent` |
 | `MFAManagementScreen` | `DefaultMFAManagementContent` |
-| `EmailReauthScreen` | `DefaultEmailReauthContent` |
-| `PhoneReauthScreen` | `DefaultPhoneReauthContent` |
-| `EmailLinkReauthScreen` | `DefaultEmailLinkReauthContent` |
 
-Use them from `.pickerDestination` (or `.pickerContent` for `EmailAuthScreen`):
+Use them from `.pickerDestination` (or `.pickerContent` for `EmailAuthScreen`). Update password has no content slot. The reauthentication prompts have their own screens, customized with `.reauthContent` below.
+
+`EmailAuthScreen`, `PasswordRecoveryScreen` and `EmailLinkScreen` leave error display to your content: show `state.errorMessage` (and call `state.dismissError` where the state has it), or the error isn't shown. The other screens also raise the sheet's error alert, so showing `errorMessage` there as well shows the error twice.
 
 ```swift
 AuthPickerView { authenticatedApp }
@@ -442,6 +445,8 @@ AuthPickerView { authenticatedApp }
     }
   }
 ```
+
+`.reauthContent` is a `View` modifier, so apply it after the `AuthPickerView` slot modifiers. The OAuth reauthentication prompt, the confirmation alerts before phone and email-link reauthentication, and the second-factor step when an MFA-enrolled user reauthenticates stay stock.
 
 ### Starting Sign-In Programmatically
 
@@ -1128,6 +1133,22 @@ authService
 
 ---
 
+##### Email Link Authentication
+
+```swift
+public func withEmailLinkSignIn(forceSameDevice: Bool = false) -> AuthService
+public func withEmailLinkSignIn(forceSameDevice: Bool = false,
+                                onTap: @escaping () -> Void) -> AuthService
+```
+
+Enables email-link (passwordless) sign-in. Its button pushes the email-link screen, or runs `onTap` when you pass one. Requires `emailLinkSignInActionCodeSettings` in `AuthConfiguration`.
+
+**Parameters:**
+- `forceSameDevice`: Whether a link only works on the device that requested it. When `false`, a link opened on another device asks the user to confirm their email first. Defaults to `false`.
+- `onTap`: Runs when the email-link button is tapped, for an app that shows its own email-link screen.
+
+---
+
 ##### Phone Authentication
 
 ```swift
@@ -1301,6 +1322,33 @@ Registers a custom authentication provider that conforms to `AuthProviderUI`.
 let customProvider = MyCustomProvider()
 authService.registerProvider(providerWithButton: customProvider)
 ```
+
+---
+
+#### Registered Providers
+
+```swift
+public var registeredProviders: [AuthProviderUI] { get }
+```
+
+The providers registered with `registerProvider(providerWithButton:)`, in registration order. Email and email-link sign-in aren't included.
+
+---
+
+#### Triggering Sign-In
+
+```swift
+public func triggerSignIn(for provider: AuthProviderUI) async throws -> SignInOutcome?
+```
+
+Starts sign-in with a registered provider without rendering its button. `AuthProviderAction` providers run `triggerAction()` and return its outcome; other credential-based providers sign in through `signIn(_:)`.
+
+**Parameters:**
+- `provider`: A provider from `registeredProviders`.
+
+**Returns:** The sign-in outcome, for example `.mfaRequired` when a second factor is needed.
+
+**Throws:** `AuthServiceError.providerAuthenticationFailed` for a provider that is neither credential-based nor an `AuthProviderAction`, or the provider's sign-in error.
 
 ---
 
@@ -1621,7 +1669,7 @@ Reauthenticates the current user with an OAuth provider (Google, Apple, Facebook
 **Parameters:**
 - `context`: The reauth context from `oauthReauthenticationRequired` error
 
-**Throws:** `AuthServiceError.noCurrentUser` or `AuthServiceError.providerNotFound`
+**Throws:** `AuthServiceError.noCurrentUser`, `AuthServiceError.providerNotFound`, or `AuthServiceError.multiFactorReauthenticationRequired(MFARequired)` when the user has enrolled second factors
 
 **Note:** Only works for OAuth providers. For email/phone, use `reauthenticate(with:)`.
 
@@ -1638,7 +1686,7 @@ Reauthenticates the current user with a pre-obtained authentication credential. 
 **Parameters:**
 - `credential`: The authentication credential (from `EmailAuthProvider` or `PhoneAuthProvider`)
 
-**Throws:** `AuthServiceError.noCurrentUser` or Firebase Auth errors
+**Throws:** `AuthServiceError.noCurrentUser`, `AuthServiceError.multiFactorReauthenticationRequired(MFARequired)` when the user has enrolled second factors, or Firebase Auth errors
 
 ---
 
