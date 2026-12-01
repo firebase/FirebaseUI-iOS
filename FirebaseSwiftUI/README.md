@@ -930,21 +930,22 @@ do {
 do {
   try await authService.reauthenticate(with: credential)
 } catch let error as AuthServiceError {
-  if case .multiFactorReauthenticationRequired(let mfaRequired) = error {
-    let hintIndex = 0 // Let the user pick from mfaRequired.hints
-    switch mfaRequired.hints[hintIndex] {
-    case .phone:
-      let verificationId = try await authService.resolveSmsChallenge(hintIndex: hintIndex)
-      let code = await promptUserForSMSCode()
-      try await authService.resolveSignIn(
-        code: code,
-        hintIndex: hintIndex,
-        verificationId: verificationId
-      )
-    case .totp:
-      let code = await promptUserForTOTPCode()
-      try await authService.resolveSignIn(code: code, hintIndex: hintIndex)
-    }
+  guard case .multiFactorReauthenticationRequired(let mfaRequired) = error else {
+    throw error
+  }
+  let hintIndex = 0 // Let the user pick from mfaRequired.hints
+  switch mfaRequired.hints[hintIndex] {
+  case .phone:
+    let verificationId = try await authService.resolveSmsChallenge(hintIndex: hintIndex)
+    let code = await promptUserForSMSCode()
+    try await authService.resolveSignIn(
+      code: code,
+      hintIndex: hintIndex,
+      verificationId: verificationId
+    )
+  case .totp:
+    let code = await promptUserForTOTPCode()
+    try await authService.resolveSignIn(code: code, hintIndex: hintIndex)
   }
 }
 try await authService.deleteUser() // Retry
