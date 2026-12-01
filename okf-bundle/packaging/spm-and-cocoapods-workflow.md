@@ -38,6 +38,9 @@ Canonical consumer docs: [`README.md`](../../README.md), [`GETTING_STARTED.md`](
      [`release-swift.sh`](../../release-swift.sh) updates
      `FirebaseSwiftUI/FirebaseAuthSwiftUI/Sources/Version.swift` (human-driven;
      agents need explicit user request).
+   - Changelog: before tagging a release, make sure [`CHANGELOG.md`](../../CHANGELOG.md)
+     has an entry for the version, with breaking changes listed first under a
+     **Breaking:** prefix.
 5. **Swift language mode:** SwiftUI Auth targets set `.swiftLanguageMode(.v6)` in `Package.swift`. Do not silently relax to silence concurrency errors — fix or record an accepted exception.
 
 ## `Package.swift` ownership
