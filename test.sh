@@ -10,7 +10,7 @@ module_name="$1"
 xcodebuild \
   -scheme FirebaseUI-Package \
   -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro' \
+  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro' \
   -only-testing:"${module_name}Tests" \
   test \
   ONLY_ACTIVE_ARCH=YES \

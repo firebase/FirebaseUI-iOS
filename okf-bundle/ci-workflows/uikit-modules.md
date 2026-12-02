@@ -27,9 +27,9 @@ Local mirror for the test job: [`./test.sh <Module>`](../../test.sh) from the re
 
 | Pin | Value |
 |-----|-------|
-| Runner | `macos-15` |
-| Xcode | `/Applications/Xcode_26.2.app` via `xcode-select` |
-| Destination (spm / test.sh) | `iPhone 17 Pro` (see scripts/workflows for exact string) |
+| Runner | `xcode-27` |
+| Xcode | `/Applications/Xcode_27.2.app` via `xcode-select` |
+| Destination (spm / test.sh) | `iPhone 18 Pro` (see scripts/workflows for exact string) |
 
 ## Path filters
 

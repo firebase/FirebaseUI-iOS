@@ -51,7 +51,7 @@ Examples:
 ./swiftui-tests.sh --unit
 ./swiftui-tests.sh --integration --ui
 ./swiftui-tests.sh --lint --all
-./swiftui-tests.sh --device "iPhone 17 Pro" --ui
+./swiftui-tests.sh --device "iPhone 18 Pro" --ui
 FIREBASE_PROJECT="my-firebase-project" ./swiftui-tests.sh --integration
 ```
 

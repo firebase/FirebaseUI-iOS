@@ -26,13 +26,13 @@ permissions:
   contents: read
 
 env:
-  XCODE_VERSION: 26.2
-  IOS_SIMULATOR_DEVICE: iPhone 17 Pro
+  XCODE_VERSION: 27.2
+  IOS_SIMULATOR_DEVICE: iPhone 18 Pro
 
 jobs:
   format-check:
     name: Swift Format Check
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,7 +48,7 @@ jobs:
   # Package Unit Tests (simulator-backed)
   unit-tests:
     name: Package Unit Tests
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -106,7 +106,7 @@ jobs:
   # Integration Tests (requires emulator)
   integration-tests:
     name: Integration Tests
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -189,7 +189,7 @@ jobs:
   # UI Tests (requires emulator)
   ui-tests:
     name: UI Tests
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
