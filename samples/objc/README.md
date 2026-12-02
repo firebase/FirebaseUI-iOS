@@ -13,8 +13,7 @@ This is a simple FirebaseUI demo in Objective-C showcasing Database and Storage 
 ``` bash
 git clone https://github.com/firebase/FirebaseUI-iOS.git
 cd FirebaseUI-iOS/samples/objc
-pod install
-open FirebaseUI-demo-objc.xcworkspace
+open FirebaseUI-demo-objc.xcodeproj
 ```
 
 ## Project Configuration

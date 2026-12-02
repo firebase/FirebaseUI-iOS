@@ -7,7 +7,7 @@ GitHub Actions job map for FirebaseUI-iOS. Local command ownership stays in [age
 | Workflow | Path | Purpose |
 |----------|------|---------|
 | SwiftUI Auth | [`swiftui-auth.yml`](../../.github/workflows/swiftui-auth.yml) | SwiftFormat check, SPM package unit tests, integration + UI tests with Auth emulator |
-| Database | [`database.yml`](../../.github/workflows/database.yml) | CocoaPods `xcodebuild` test, SPM scheme build, `pod lib lint` |
+| Database | [`database.yml`](../../.github/workflows/database.yml) | `./test.sh` package tests, SPM scheme build |
 | Firestore | [`firestore.yml`](../../.github/workflows/firestore.yml) | Same shape as Database for Firestore UI |
 | Storage | [`storage.yml`](../../.github/workflows/storage.yml) | Same shape as Database for Storage UI |
 | Samples | [`sample.yml`](../../.github/workflows/sample.yml) | Build SwiftUI + UIKit sample apps |

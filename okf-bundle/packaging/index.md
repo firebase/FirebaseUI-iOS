@@ -1,4 +1,4 @@
 # Packaging
 
-* [SPM and CocoaPods workflow](spm-and-cocoapods-workflow.md) — dual distribution rules, product matrix, release entrypoints
-* [SPM / CocoaPods work queue](spm-cocoapods-work-queue.md) — ephemeral tracker for distribution gaps
+* [SPM workflow](spm-workflow.md) — SPM-only distribution rules, product matrix, release entrypoints
+* [SPM work queue](spm-work-queue.md) — ephemeral tracker for distribution gaps

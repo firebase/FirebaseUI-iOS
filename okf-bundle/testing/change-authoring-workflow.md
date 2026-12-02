@@ -69,9 +69,9 @@ Tier id strings: [iteration vocabulary § validation tier identifiers](iteration
 |------|--------|------------------|
 | `unit-focused` | Fast loop while editing | Touched-area only: e.g. `./swiftui-tests.sh --unit` or `./test.sh FirebaseDatabaseUI`; `./lint-swift.sh` when Swift touched |
 | `area-focused` | Full suite for the change area | SwiftUI Auth: `./swiftui-tests.sh --lint --all`. UIKit module: `./test.sh <Module>` + SPM scheme build for that product when sources shared with `Package.swift` |
-| `full` | Pre-merge / CI-equivalent | All suites affected by the branch + sample builds when samples/`Package.swift`/podspecs touched — [validation checklist](validation-checklist.md) |
+| `full` | Pre-merge / CI-equivalent | All suites affected by the branch + sample builds when samples/`Package.swift` touched — [validation checklist](validation-checklist.md) |
 
-**Command rule:** Agents run **only** [agent command policy](agent-command-policy.md) allowlisted commands — no improvised `xcodebuild` / `pod` / `swift test` probes.
+**Command rule:** Agents run **only** [agent command policy](agent-command-policy.md) allowlisted commands — no improvised `xcodebuild` / `swift test` probes.
 
 ## Gates
 
@@ -94,7 +94,7 @@ Gates close **only** when **recorded evidence** shows the required validation ti
 | Gate | Minimum evidence (record in work-queue notes or review handoff) |
 |------|------------------------------------------------------------------|
 | **`implementation`** | Canonical command(s) + **exit codes**; log path when using `swiftui-tests.sh` / `xcodebuild` tees; **`./lint-swift.sh` exit 0** when Swift under its paths changed |
-| **`review`** | Frozen-tree re-run of area-focused checklist; coverage notes when enabled ([coverage design](coverage-design.md)); sample/`pod lib lint` rows when those surfaces changed |
+| **`review`** | Frozen-tree re-run of area-focused checklist; coverage notes when enabled ([coverage design](coverage-design.md)); sample build rows when samples changed |
 | **`commit`** | Prior gates closed **with evidence**; no temporary `#if DEBUG` test skips or focused-only hacks staged |
 | **Publication** (`git push`, PR refresh) | **`review` gate closed on the exact commits being published**; evidence still valid (no product edits since last area-focused run) |
 
@@ -133,7 +133,7 @@ Anything else is drift or a defect:
 
 Required for **`independent-review`** and for any suite run that closes the **`review`** gate:
 
-- No edits to product sources (`FirebaseSwiftUI/**`, `Firebase*UI/**`, `Package.swift`, podspecs, e2e/sample sources under test) during the run.
+- No edits to product sources (`FirebaseSwiftUI/**`, `Firebase*UI/**`, `Package.swift`, e2e/sample sources under test) during the run.
 - Wait for or cancel in-flight runs before editing again.
 
 Keep **`implementation`** and **`independent-review`** in separate passes.
@@ -154,7 +154,7 @@ flowchart TD
   P2[Lint if Swift paths touched]
   P3{Area?}
   P3 -->|SwiftUI Auth| P4["./swiftui-tests.sh --unit or narrower"]
-  P3 -->|UIKit module| P5["pod install + ./test.sh Module"]
+  P3 -->|UIKit module| P5["./test.sh Module"]
   P4 --> P6{Green?}
   P5 --> P6
   P6 -->|no| P1
@@ -168,7 +168,7 @@ On a **frozen tree**:
 
 1. Revert any temporary test focusing / skips.
 2. Run **area-focused** suite for the change area ([running tests](running-tests.md)).
-3. Run applicable [validation checklist](validation-checklist.md) rows (lint, SPM path, samples, pod lint as needed).
+3. Run applicable [validation checklist](validation-checklist.md) rows (lint, SPM path, samples).
 4. Outcome closes **review gate** or returns to **`implementation`**.
 
 ## `commit`
@@ -194,5 +194,5 @@ User-facing Auth/UI features should stay coordinated with [FirebaseUI-Android](h
 | Test commands | [running-tests.md](running-tests.md) |
 | Validation commands | [validation-checklist.md](validation-checklist.md) |
 | Coverage policy | [coverage-design.md](coverage-design.md) |
-| Distribution | [spm-and-cocoapods-workflow.md](../packaging/spm-and-cocoapods-workflow.md) |
+| Distribution | [spm-workflow.md](../packaging/spm-workflow.md) |
 | Auth emulator project | [firebase-testing-project.md](firebase-testing-project.md) |

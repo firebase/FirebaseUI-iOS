@@ -14,9 +14,9 @@ FirebaseUI clients are also available for [Android](https://github.com/firebase/
 
 FirebaseUI supports iOS 17.0+ and Xcode 15+. 
 
-### Swift Package Manager (Recommended)
+### Swift Package Manager
 
-For SwiftUI authentication and modern features, use Swift Package Manager:
+FirebaseUI is distributed through Swift Package Manager only. CocoaPods is no longer supported.
 
 1. In Xcode, go to File > Add Package Dependencies
 2. Enter the repository URL: `https://github.com/firebase/FirebaseUI-iOS`
@@ -28,28 +28,9 @@ For SwiftUI authentication and modern features, use Swift Package Manager:
    - `FirebaseAppleSwiftUI` - Sign in with Apple
    - `FirebaseTwitterSwiftUI` - Twitter Login
    - `FirebaseOAuthSwiftUI` - Generic OAuth providers
-
-### CocoaPods
-
-For UIKit data binding features (Database, Firestore, Storage), use [CocoaPods](https://cocoapods.org/pods/FirebaseUI):
-
-```ruby
-# Only pull in Firestore features
-pod 'FirebaseUI/Firestore'
-
-# Only pull in Database features
-pod 'FirebaseUI/Database'
-
-# Only pull in Storage features
-pod 'FirebaseUI/Storage'
-```
-
-If you're including FirebaseUI in a project, make sure you also have:
-
-```ruby
-platform :ios, '13.0'
-use_frameworks!
-```
+   - `FirebaseDatabaseUI` - UIKit data binding for Realtime Database
+   - `FirebaseFirestoreUI` - UIKit data binding for Cloud Firestore
+   - `FirebaseStorageUI` - UIKit image loading for Cloud Storage (`FirebaseStorageUISwift` for Swift clients)
 
 ## Documentation
 
@@ -74,10 +55,10 @@ $ cd FirebaseUI-iOS
 # For SwiftUI components (uses Swift Package Manager)
 $ cd samples/swiftui/FirebaseSwiftUISample
 $ open FirebaseSwiftUISample.xcodeproj
+$ cd ../../..
 
-# For UIKit data binding components (uses CocoaPods)
-$ cd FirebaseDatabaseUI # or FirebaseFirestoreUI, FirebaseStorageUI
-$ pod install
+# For UIKit data binding components, run a module's unit tests (needs xcpretty: gem install xcpretty)
+$ ./test.sh FirebaseDatabaseUI # or FirebaseFirestoreUI, FirebaseStorageUI
 ```
 
 ## Sample Projects
@@ -103,7 +84,7 @@ Located in `samples/objc/` and `samples/swift/`, these samples demonstrate Fireb
 **Configuration:**
 1. Download `GoogleService-Info.plist` from [Firebase Console](https://console.firebase.google.com)
 2. Copy it to `samples/objc/GoogleService-Info.plist` or `samples/swift/GoogleService-Info.plist`
-3. Run `pod install` in the sample directory
+3. Open `FirebaseUI-demo-objc.xcodeproj` or `FirebaseUI-demo-swift.xcodeproj`
 4. Configure your Firebase Database and Storage in the Firebase Console
 5. For the Chat sample, enable anonymous authentication in Firebase Console
 6. For the Storage sample, configure appropriate [Storage Security Rules](https://firebase.google.com/docs/storage/security/start#sample-rules)

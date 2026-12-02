@@ -4,30 +4,31 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'Gemfile*'
       - '.github/workflows/sample.yml'
       - 'FirebaseSwiftUI/**'
       - 'Firebase*UI/**'
       - 'samples/**'
       - 'Package.swift'
       - 'Package.resolved'
-      - '*.podspec'
   pull_request:
     branches: [ main ]
     paths:
-      - 'Gemfile*'
       - '.github/workflows/sample.yml'
       - 'FirebaseSwiftUI/**'
       - 'Firebase*UI/**'
       - 'samples/**'
       - 'Package.swift'
       - 'Package.resolved'
-      - '*.podspec'
 
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# An explicit bash shell adds pipefail, so `xcodebuild | xcpretty` fails when the build fails.
+defaults:
+  run:
+    shell: bash
 
 jobs:
   swiftui:
@@ -86,16 +87,12 @@ jobs:
       - name: Setup
         run: |
           cp samples/GoogleService-Info-dummy.plist samples/swift/GoogleService-Info.plist
-          cd samples/swift
-          gem install bundler
-          bundle install
           gem install xcpretty
-          bundle exec pod install --repo-update
       - name: Build
         run: |
           cd samples/swift
           xcodebuild \
-            -workspace FirebaseUI-demo-swift.xcworkspace \
+            -project FirebaseUI-demo-swift.xcodeproj \
             -scheme FirebaseUI-demo-swift \
             -sdk iphonesimulator \
             -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro' \
@@ -126,16 +123,12 @@ jobs:
       - name: Setup
         run: |
           cp samples/GoogleService-Info-dummy.plist samples/objc/GoogleService-Info.plist
-          cd samples/objc
-          gem install bundler
-          bundle install
           gem install xcpretty
-          bundle exec pod install --repo-update
       - name: Build
         run: |
           cd samples/objc
           xcodebuild \
-            -workspace FirebaseUI-demo-objc.xcworkspace \
+            -project FirebaseUI-demo-objc.xcodeproj \
             -scheme FirebaseUI-demo-objc \
             -sdk iphonesimulator \
             -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro' \
