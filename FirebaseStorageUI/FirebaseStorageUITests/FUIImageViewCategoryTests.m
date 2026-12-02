@@ -20,37 +20,27 @@
 @import FirebaseStorage;
 @import FirebaseStorageUI;
 
-#import <objc/runtime.h>
-
 #import "UIImageView+FirebaseStorage.h"
 
 /// Stands in for a `FIRStorageDownloadTask` and records cancellation.
-@interface FUIFakeDownloadTask : NSProxy <SDWebImageOperation>
+@interface FUIFakeDownloadTask : NSObject <SDWebImageOperation>
 @property (nonatomic, readonly) BOOL cancelled;
 @end
 
 @implementation FUIFakeDownloadTask
 
 - (BOOL)isKindOfClass:(Class)aClass {
-  return aClass == [FIRStorageDownloadTask class] || aClass == [NSObject class];
-}
-
-- (BOOL)conformsToProtocol:(Protocol *)aProtocol {
-  return protocol_isEqual(aProtocol, @protocol(SDWebImageOperation));
+  return [FIRStorageDownloadTask isSubclassOfClass:aClass] || [super isKindOfClass:aClass];
 }
 
 - (void)cancel {
   _cancelled = YES;
 }
 
-- (NSMethodSignature *)methodSignatureForSelector:(SEL)sel {
-  return [NSObject instanceMethodSignatureForSelector:@selector(init)];
-}
-
-- (void)forwardInvocation:(NSInvocation *)invocation {
-  // Ignore every other message, the way a nice mock would.
-  void *nilValue = NULL;
-  [invocation setReturnValue:&nilValue];
+// FUIStorageImageLoader observes download progress; the fake never reports any.
+- (NSString *)observeStatus:(FIRStorageTaskStatus)status
+                    handler:(void (^)(FIRStorageTaskSnapshot *))handler {
+  return @"fake-observer";
 }
 
 @end
@@ -77,7 +67,7 @@
 
 - (void)stubDownloadWithMaxSize:(int64_t)size {
   self.stubbedMaxSize = size;
-  self.downloadTask = [FUIFakeDownloadTask alloc];
+  self.downloadTask = [[FUIFakeDownloadTask alloc] init];
 }
 
 - (FIRStorageDownloadTask *)dataWithMaxSize:(int64_t)size

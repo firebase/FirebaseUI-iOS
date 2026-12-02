@@ -79,9 +79,13 @@ jobs:
           SIMULATOR_UDID: ${{ steps.prepare-simulator.outputs.udid }}
         run: |
           set -o pipefail
+          # UIKit module tests run in their own workflows via ./test.sh.
           xcodebuild test \
             -scheme FirebaseUI-Package \
             -destination "id=$SIMULATOR_UDID" \
+            -skip-testing:FirebaseDatabaseUITests \
+            -skip-testing:FirebaseFirestoreUITests \
+            -skip-testing:FirebaseStorageUITests \
             -enableCodeCoverage YES \
             -resultBundlePath FirebaseSwiftUIPackageTests.xcresult | tee FirebaseSwiftUIPackageTests.log | xcpretty --test --color --simple
             

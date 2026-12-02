@@ -17,7 +17,7 @@ Local mirror: [`./swiftui-tests.sh`](../../swiftui-tests.sh) — [running tests]
 | Job | What | Notes |
 |-----|------|-------|
 | `format-check` | `brew install swiftformat` + `./lint-swift.sh` | Paths in `lint-swift.sh` |
-| `unit-tests` | `xcodebuild test -scheme FirebaseUI-Package` on prepared simulator | Coverage on; uploads log/xcresult on failure |
+| `unit-tests` | `xcodebuild test -scheme FirebaseUI-Package` on prepared simulator, with `-skip-testing` for the three UIKit `Firebase*UITests` targets | Coverage on; uploads log/xcresult on failure |
 | `integration-tests` | Auth emulator + `FirebaseSwiftUIExampleTests` | Node 20, Java 17, `firebase-tools`; `parallel-testing-enabled NO`; shares the Swift package cache |
 | `ui-tests` | Auth emulator + `build-for-testing` / `test-without-building` for `FirebaseSwiftUIExampleUITests` | Same emulator setup; simulator boots during the build; uploads emulator debug log on failure |
 
