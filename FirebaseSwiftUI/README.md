@@ -306,8 +306,6 @@ AuthPickerView {
 .environment(authService)
 ```
 
-Chain `.pickerContent`, `.pickerDestination` and `.signedInContent` directly on `AuthPickerView`, before theming or `.reauthContent`. Those return a plain `View`, which has no slot modifiers.
-
 Apply the same typography to your own views inside the auth flow with `.authFont(_:weight:)`:
 
 ```swift
@@ -316,6 +314,8 @@ Text("Welcome back")
 ```
 
 ### Replacing the First Screen
+
+Chain `.pickerContent`, `.pickerDestination` and `.signedInContent` directly on `AuthPickerView`, before theming or `.reauthContent`. Those return a plain `View`, which has no slot modifiers.
 
 `.pickerContent { }` keeps the stock first screen, `DefaultAuthPickerContent`, so you can add modifiers to it:
 
@@ -355,6 +355,7 @@ AuthPickerView { authenticatedApp }
       }
       if state.isEmailSignInEnabled {
         Button("Sign in with email", action: state.goToEmailSignIn)
+        // authService is the instance passed to .environment(authService)
         if authService.allowNewEmailAccounts {
           Button("Create account", action: state.goToEmailSignUp)
         }
@@ -929,7 +930,7 @@ do {
 
 **Multi-Factor Authentication:**
 
-`reauthenticate(with:)` and `reauthenticate(context:)` throw `multiFactorReauthenticationRequired` when the user has enrolled second factors. Resolve it as for sign-in MFA: send an SMS code with `resolveSmsChallenge(hintIndex:)` for phone hints, then call `resolveSignIn(code:hintIndex:verificationId:)`:
+`reauthenticate(with:)`, `reauthenticate(context:)` and `handleSignInLink(url:)` (for an email-link reauthentication) throw `multiFactorReauthenticationRequired` when the user has enrolled second factors. Resolve it as for sign-in MFA: send an SMS code with `resolveSmsChallenge(hintIndex:)` for phone hints, then call `resolveSignIn(code:hintIndex:verificationId:)`:
 
 ```swift
 do {
@@ -1523,7 +1524,7 @@ Handles the email link flow when the user taps the link. Automatically routes to
 **Parameters:**
 - `url`: The deep link URL from the email
 
-**Throws:** `AuthServiceError` or Firebase Auth errors
+**Throws:** `AuthServiceError.multiFactorReauthenticationRequired(MFARequired)` when an email-link reauthentication finds enrolled second factors, other `AuthServiceError` cases, or Firebase Auth errors
 
 **Note:** This method handles both initial sign-in and reauthentication flows automatically. The behavior is determined by whether `sendEmailSignInLink(email:isReauth:)` was called with `isReauth: true`.
 
@@ -2034,7 +2035,7 @@ Thrown by sensitive operations when Firebase requires recent authentication. Eac
 
 - **`phoneReauthenticationRequired(context: PhoneReauthContext)`**: Phone provider. Context contains `phoneNumber` and `displayMessage`. Handle SMS verification, then call `reauthenticate(with:)`.
 
-- **`multiFactorReauthenticationRequired(MFARequired)`**: Thrown by `reauthenticate(with:)` and `reauthenticate(context:)` when the user has enrolled second factors. Complete it as for sign-in MFA resolution: `resolveSmsChallenge(hintIndex:)` for SMS hints, then `resolveSignIn(code:hintIndex:verificationId:)`. Default views handle this inside the reauthentication sheet.
+- **`multiFactorReauthenticationRequired(MFARequired)`**: Thrown by `reauthenticate(with:)`, `reauthenticate(context:)` and `handleSignInLink(url:)` (for an email-link reauthentication) when the user has enrolled second factors. Complete it as for sign-in MFA resolution: `resolveSmsChallenge(hintIndex:)` for SMS hints, then `resolveSignIn(code:hintIndex:verificationId:)`. Default views handle this inside the reauthentication sheet.
 
 ---
 
