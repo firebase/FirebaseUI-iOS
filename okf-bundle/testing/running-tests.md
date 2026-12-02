@@ -51,7 +51,7 @@ Local equivalent of [`.github/workflows/swiftui-auth.yml`](../../.github/workflo
 ./swiftui-tests.sh --unit
 ./swiftui-tests.sh --integration --ui
 ./swiftui-tests.sh --lint --all
-./swiftui-tests.sh --device "iPhone 17 Pro" --ui
+./swiftui-tests.sh --device "iPhone 18 Pro" --ui
 FIREBASE_PROJECT="my-firebase-project" ./swiftui-tests.sh --integration
 ```
 
@@ -61,7 +61,7 @@ FIREBASE_PROJECT="my-firebase-project" ./swiftui-tests.sh --integration
 | `--integration` | `FirebaseSwiftUIExampleTests` with Auth emulator |
 | `--ui` | `FirebaseSwiftUIExampleUITests` build-for-testing + test-without-building |
 | `--lint` | `./lint-swift.sh` before selected tests |
-| `--device NAME` | Simulator device name (default `iPhone 17 Pro`) |
+| `--device NAME` | Simulator device name (default `iPhone 18 Pro`) |
 
 **Requirements for `--integration` / `--ui`:** Firebase CLI, Node.js, npm. Emulator listens on `http://localhost:9099`. Default project: `flutterfire-e2e-tests`.
 
@@ -106,7 +106,7 @@ CI `spm` jobs compile each SPM product scheme on its own:
 
 ```bash
 xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro'
+  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro'
 ```
 
 Same pattern for `FirebaseFirestoreUI` and `FirebaseStorageUI`.

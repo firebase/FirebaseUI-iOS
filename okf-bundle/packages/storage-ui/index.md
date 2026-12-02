@@ -26,7 +26,7 @@ Depends on Firebase Storage + **SDWebImage** (see `Package.swift`). Tests use ha
 ```bash
 ./test.sh FirebaseStorageUI
 xcodebuild -scheme FirebaseStorageUI -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro'
+  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro'
 ```
 
 CI: [uikit-modules CI](../../ci-workflows/uikit-modules.md). Distribution: [SPM workflow](../../packaging/spm-workflow.md).

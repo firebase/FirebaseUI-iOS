@@ -33,7 +33,7 @@ defaults:
 jobs:
   swiftui:
     name: SwiftUI Sample build
-    runs-on: macos-15
+    runs-on: xcode-27
 
     steps:
       - name: Checkout
@@ -43,7 +43,7 @@ jobs:
           persist-credentials: true # zizmor: ignore[artipacked]
       - name: Select Xcode version
         run: |
-          sudo xcode-select -switch /Applications/Xcode_26.2.app/Contents/Developer
+          sudo xcode-select -switch /Applications/Xcode_27.2.app/Contents/Developer
       - name: Install simulators in case they are missing.
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
         with:
@@ -65,7 +65,7 @@ jobs:
 
   swift:
     name: Swift UIKit Sample build
-    runs-on: macos-15
+    runs-on: xcode-27
 
     steps:
       - name: Checkout
@@ -75,7 +75,7 @@ jobs:
           persist-credentials: true # zizmor: ignore[artipacked]
       - name: Select Xcode version
         run: |
-          sudo xcode-select -switch /Applications/Xcode_26.2.app/Contents/Developer
+          sudo xcode-select -switch /Applications/Xcode_27.2.app/Contents/Developer
       - name: Install simulators in case they are missing.
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
         with:
@@ -95,13 +95,13 @@ jobs:
             -project FirebaseUI-demo-swift.xcodeproj \
             -scheme FirebaseUI-demo-swift \
             -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro' \
+            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro' \
             clean build test \
             ONLY_ACTIVE_ARCH=YES | xcpretty
 
   objc:
     name: ObjC Sample build
-    runs-on: macos-15
+    runs-on: xcode-27
 
     steps:
       - name: Checkout
@@ -111,7 +111,7 @@ jobs:
           persist-credentials: true # zizmor: ignore[artipacked]
       - name: Select Xcode version
         run: |
-          sudo xcode-select -switch /Applications/Xcode_26.2.app/Contents/Developer
+          sudo xcode-select -switch /Applications/Xcode_27.2.app/Contents/Developer
       - name: Install simulators in case they are missing.
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
         with:
@@ -131,6 +131,6 @@ jobs:
             -project FirebaseUI-demo-objc.xcodeproj \
             -scheme FirebaseUI-demo-objc \
             -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro' \
+            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro' \
             clean build \
             ONLY_ACTIVE_ARCH=YES | xcpretty
