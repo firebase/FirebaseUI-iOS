@@ -57,7 +57,7 @@ FIREBASE_PROJECT="my-firebase-project" ./swiftui-tests.sh --integration
 
 | Flag | What runs |
 |------|-----------|
-| `--unit` | `xcodebuild test -scheme FirebaseUI-Package` (package unit tests) |
+| `--unit` | `xcodebuild test -scheme FirebaseUI-Package`, skipping the UIKit `Firebase*UITests` targets that [UIKit module tests](#uikit-module-tests) cover |
 | `--integration` | `FirebaseSwiftUIExampleTests` with Auth emulator |
 | `--ui` | `FirebaseSwiftUIExampleUITests` build-for-testing + test-without-building |
 | `--lint` | `./lint-swift.sh` before selected tests |

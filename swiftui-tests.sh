@@ -212,6 +212,9 @@ run_unit_tests() {
     xcodebuild test \
       -scheme FirebaseUI-Package \
       -destination "id=${SIMULATOR_UDID}" \
+      -skip-testing:FirebaseDatabaseUITests \
+      -skip-testing:FirebaseFirestoreUITests \
+      -skip-testing:FirebaseStorageUITests \
       -enableCodeCoverage YES \
       -resultBundlePath FirebaseSwiftUIPackageTests.xcresult
   popd >/dev/null
