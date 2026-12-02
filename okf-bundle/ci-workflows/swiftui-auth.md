@@ -41,7 +41,7 @@ A fresh simulator spends minutes on first-boot data migration. `ui-tests` runs `
 
 ## Path filters
 
-PRs/pushes run when `FirebaseSwiftUI/**`, `samples/swiftui/**`, `e2eTest/**`, `Package.swift`, `Package.resolved`, Gemfile, or this workflow change.
+PRs/pushes run when `FirebaseSwiftUI/**`, `samples/swiftui/**`, `e2eTest/**`, `Package.swift`, `Package.resolved`, or this workflow change.
 
 ## Triage
 

@@ -17,13 +17,81 @@
 @import XCTest;
 
 @import FirebaseCore;
+@import FirebaseStorage;
 @import FirebaseStorageUI;
-@import OCMock;
+
+#import <objc/runtime.h>
 
 #import "UIImageView+FirebaseStorage.h"
 
+/// Stands in for a `FIRStorageDownloadTask` and records cancellation.
+@interface FUIFakeDownloadTask : NSProxy <SDWebImageOperation>
+@property (nonatomic, readonly) BOOL cancelled;
+@end
+
+@implementation FUIFakeDownloadTask
+
+- (BOOL)isKindOfClass:(Class)aClass {
+  return aClass == [FIRStorageDownloadTask class] || aClass == [NSObject class];
+}
+
+- (BOOL)conformsToProtocol:(Protocol *)aProtocol {
+  return protocol_isEqual(aProtocol, @protocol(SDWebImageOperation));
+}
+
+- (void)cancel {
+  _cancelled = YES;
+}
+
+- (NSMethodSignature *)methodSignatureForSelector:(SEL)sel {
+  return [NSObject instanceMethodSignatureForSelector:@selector(init)];
+}
+
+- (void)forwardInvocation:(NSInvocation *)invocation {
+  // Ignore every other message, the way a nice mock would.
+  void *nilValue = NULL;
+  [invocation setReturnValue:&nilValue];
+}
+
+@end
+
+/// Stands in for a `FIRStorageReference`, returning `downloadTask` for downloads
+/// whose size matches `stubbedMaxSize`.
+@interface FUIFakeStorageReference : NSObject
+@property (nonatomic, copy) NSString *bucket;
+@property (nonatomic, copy) NSString *fullPath;
+@property (nonatomic) int64_t stubbedMaxSize;
+@property (nonatomic, strong, nullable) FUIFakeDownloadTask *downloadTask;
+@end
+
+@implementation FUIFakeStorageReference
+
+- (instancetype)init {
+  self = [super init];
+  if (self) {
+    _bucket = @"bucket";
+    _fullPath = @"path/to/image.png";
+  }
+  return self;
+}
+
+- (void)stubDownloadWithMaxSize:(int64_t)size {
+  self.stubbedMaxSize = size;
+  self.downloadTask = [FUIFakeDownloadTask alloc];
+}
+
+- (FIRStorageDownloadTask *)dataWithMaxSize:(int64_t)size
+                                 completion:(void (^)(NSData *, NSError *))completion {
+  if (self.downloadTask != nil && size == self.stubbedMaxSize) {
+    return (FIRStorageDownloadTask *)self.downloadTask;
+  }
+  return nil;
+}
+
+@end
+
 @interface FUIImageViewCategoryTests : XCTestCase
-@property (nonatomic, readwrite) FIRStorageReference *ref;
+@property (nonatomic, readwrite) FUIFakeStorageReference *fakeRef;
 @property (nonatomic, readwrite) UIImageView *imageView;
 @property (nonatomic, readwrite) SDImageCache *cache;
 @end
@@ -38,10 +106,12 @@
                                     GCMSenderID:@"1234567891011"];
     [FIRApp configureWithOptions:options];
   }
-  self.ref = OCMClassMock([FIRStorageReference class]);
-  OCMStub([self.ref bucket]).andReturn(@"bucket");
-  OCMStub([self.ref fullPath]).andReturn(@"path/to/image.png");
+  self.fakeRef = [[FUIFakeStorageReference alloc] init];
   self.imageView = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 100, 100)];
+}
+
+- (FIRStorageReference *)ref {
+  return (FIRStorageReference *)self.fakeRef;
 }
 
 - (void)tearDown {
@@ -49,8 +119,7 @@
 }
 
 - (void)testItCreatesADownloadTaskIfCacheIsEmpty {
-  OCMStub([self.ref dataWithMaxSize:512 completion:[OCMArg any]])
-  .andReturn(OCMClassMock([FIRStorageDownloadTask class]));
+  [self.fakeRef stubDownloadWithMaxSize:512];
   [self.imageView sd_setImageWithStorageReference:self.ref
                                      maxImageSize:512
                                  placeholderImage:nil
@@ -65,8 +134,7 @@
 }
 
 - (void)testItDoesNotCreateADownloadIfImageIsCached {
-  OCMStub([self.ref dataWithMaxSize:4096 completion:[OCMArg any]])
-  .andReturn(OCMClassMock([FIRStorageDownloadTask class]));
+  [self.fakeRef stubDownloadWithMaxSize:4096];
   UIImage *image = [[UIImage alloc] init];
   self.cache = [SDImageCache sharedImageCache];
   NSURL *url = [NSURL sd_URLWithStorageReference:self.ref];
@@ -104,20 +172,21 @@
 }
 
 - (void)testItCancelsTheCurrentDownloadWhenSettingAnImage {
-  OCMStub([self.ref dataWithMaxSize:512 completion:[OCMArg any]])
-  .andReturn(OCMClassMock(NSClassFromString(@"FIRStorageDownloadTask"))); // Must using `NSClassFromString` instead of `FIRStorageDownloadTask.class` for OCMock, or the isKindOfClass: failed.
+  [self.fakeRef stubDownloadWithMaxSize:512];
+  FUIFakeDownloadTask *firstTask = self.fakeRef.downloadTask;
   [self.imageView sd_setImageWithStorageReference:self.ref
                                      maxImageSize:512
                                  placeholderImage:nil
                                           options:SDWebImageFromLoaderOnly // Disable cache
                                        completion:nil];
-  FIRStorageDownloadTask *download = self.imageView.sd_currentDownloadTask;
-  self.ref = OCMClassMock([FIRStorageReference class]);
+  XCTAssertEqual((id)self.imageView.sd_currentDownloadTask, (id)firstTask,
+                 @"expected the first request to be the current download");
+  self.fakeRef = [[FUIFakeStorageReference alloc] init];
   [self.imageView sd_setImageWithStorageReference:self.ref
                                      maxImageSize:512
                                  placeholderImage:nil
                                        completion:nil];
-  OCMVerify([download cancel]);
+  XCTAssertTrue(firstTask.cancelled, @"expected setting a new image to cancel the previous download");
 }
 
 - (void)testLoaderWithNilStorageReference {

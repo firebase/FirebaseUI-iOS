@@ -2,7 +2,7 @@
 type: Reference
 title: Validation checklist
 description: Canonical command sequence for validating FirebaseUI-iOS changes and handoff.
-tags: [testing, validation, lint, xcodebuild, cocoapods]
+tags: [testing, validation, lint, xcodebuild, spm]
 timestamp: 2026-07-31T00:00:00Z
 ---
 
@@ -18,7 +18,7 @@ Work types and tiers: [change authoring workflow](change-authoring-workflow.md).
 
 | Work type | Scope | Shortcuts |
 |-----------|-------|-----------|
-| `gap-analysis` | Read APIs, `Package.swift`, podspecs, provider docs | n/a |
+| `gap-analysis` | Read APIs, `Package.swift`, provider docs | n/a |
 | `baseline-capture` | Area suite for the module | **area-focused**; no permanent skips |
 | `implementation` | Unit-focused suite for touched area + lint when Swift touched | **unit-focused**; see [running tests](running-tests.md) |
 | `independent-review` | Area-focused full area suite + applicable rows below | **area-focused**; [frozen tree](change-authoring-workflow.md#frozen-tree) |
@@ -53,19 +53,18 @@ ObjC UIKit modules: follow [Google Objective-C style](https://google.github.io/s
 ./swiftui-tests.sh --lint --all                   # area-focused / pre-merge for Auth
 ```
 
-## UIKit modules (CocoaPods)
+## UIKit modules
 
-From repo root, after `bundle install` once:
+From repo root:
 
 ```bash
-cd FirebaseDatabaseUI && bundle exec pod install && cd ..
 ./test.sh FirebaseDatabaseUI
 # repeat for FirebaseFirestoreUI / FirebaseStorageUI when those trees change
 ```
 
-## SPM compile check (shared UIKit sources)
+## SPM compile check (UIKit products)
 
-When `Package.swift` or shared UIKit sources change:
+When `Package.swift` or UIKit module sources change:
 
 ```bash
 xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator \
@@ -73,18 +72,7 @@ xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator \
 # FirebaseFirestoreUI / FirebaseStorageUI as needed
 ```
 
-## Podspec lint
-
-When a podspec or its packaged sources change:
-
-```bash
-bundle install
-bundle exec pod lib lint FirebaseDatabaseUI.podspec
-# FirebaseFirestoreUI.podspec / FirebaseStorageUI.podspec / FirebaseUI.podspec as needed
-```
-
-Do **not** run `pod trunk push` / `./release-swift.sh` as part of ordinary
-validation.
+Do **not** run `./release-swift.sh` as part of ordinary validation.
 
 ## Samples
 
@@ -112,8 +100,7 @@ Before closing **`implementation_gate`**, **`review_gate`**, **`commit_gate`**, 
 | swiftui integration | ./swiftui-tests.sh --integration | 0 | when auth flows / e2eTest touched |
 | swiftui UI | ./swiftui-tests.sh --ui | 0 | when UI / UITest surface touched |
 | uikit module | ./test.sh FirebaseDatabaseUI | 0 | when that module touched |
-| spm scheme | xcodebuild -scheme FirebaseDatabaseUI … | 0 | when Package.swift / shared sources touched |
-| pod lib lint | bundle exec pod lib lint … | 0 | when podspec touched |
+| spm scheme | xcodebuild -scheme FirebaseDatabaseUI … | 0 | when Package.swift / UIKit module sources touched |
 | sample build | (CI-equivalent xcodebuild) | 0 | when samples touched |
 ```
 
@@ -121,12 +108,11 @@ Before closing **`implementation_gate`**, **`review_gate`**, **`commit_gate`**, 
 
 ## Handoff checklist
 
-- [ ] [Distribution path gate](running-tests.md#distribution-path-gate-blocking) satisfied for UIKit shared sources
+- [ ] [Distribution path gate](running-tests.md#distribution-path-gate-blocking) satisfied for UIKit module sources
 - [ ] `./lint-swift.sh` when SwiftFormat-covered paths changed
 - [ ] SwiftUI: appropriate `./swiftui-tests.sh` flags green
 - [ ] UIKit: `./test.sh <Module>` green for each touched module
-- [ ] SPM scheme build when `Package.swift` / shared UIKit sources changed
-- [ ] `pod lib lint` when podspecs changed
+- [ ] SPM scheme build when `Package.swift` / UIKit module sources changed
 - [ ] Sample builds when samples changed
 - [ ] [Validation evidence package](#validation-evidence-package-blocking) recorded
 - [ ] OKF bundle reviewed/updated per § above

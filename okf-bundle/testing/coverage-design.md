@@ -17,7 +17,7 @@ This repo enables Xcode code coverage on SwiftUI Auth CI jobs (`-enableCodeCover
 | SPM package unit (`FirebaseUI-Package`) | `./swiftui-tests.sh --unit` / CI `unit-tests` job | `FirebaseSwiftUIPackageTests.xcresult` |
 | Integration | `./swiftui-tests.sh --integration` | `e2eTest/.../FirebaseSwiftUIExampleTests.xcresult` |
 | UI | `./swiftui-tests.sh --ui` | `e2eTest/.../FirebaseSwiftUIExampleUITests.xcresult` |
-| UIKit CocoaPods module tests | `./test.sh <Module>` (CI module workflows) | Xcode test result under the module workspace run |
+| UIKit module tests | `./test.sh <Module>` (CI module workflows) | Xcode test result from the `FirebaseUI-Package` scheme run |
 
 Inspect `.xcresult` in Xcode or with `xcrun xccov` when investigating gaps. Do not invent a parallel coverage toolchain.
 

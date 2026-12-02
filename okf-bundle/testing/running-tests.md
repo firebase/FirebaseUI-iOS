@@ -2,7 +2,7 @@
 type: Reference
 title: Running tests
 description: Canonical SwiftUI Auth and UIKit module test commands, emulator, narrowing, and distribution-path gate.
-tags: [testing, xcodebuild, emulator, swiftui, cocoapods]
+tags: [testing, xcodebuild, emulator, swiftui, spm]
 timestamp: 2026-07-31T00:00:00Z
 ---
 
@@ -15,7 +15,7 @@ Canonical **how to invoke** tests in this repo. Allowlist ownership: [agent comm
 ## Agent rule (read first)
 
 1. Prefer wrapper scripts (`./swiftui-tests.sh`, `./test.sh`, `./local_test.sh`, `./lint-swift.sh`) over hand-built `xcodebuild` lines.
-2. When you must call `xcodebuild` directly, match **scheme / workspace-or-project / destination** to CI or to the wrappers above.
+2. When you must call `xcodebuild` directly, match **scheme / project / destination** to CI or to the wrappers above.
 3. On failure: fix product code (or documented setup), re-run the **same** command.
 
 ## Validation tiers
@@ -24,9 +24,9 @@ Canonical **how to invoke** tests in this repo. Allowlist ownership: [agent comm
 
 | Tier | SwiftUI Auth (`FirebaseSwiftUI/**`, `Package.swift` SwiftUI products) | UIKit modules (`FirebaseDatabaseUI`, `FirebaseFirestoreUI`, `FirebaseStorageUI`) |
 |------|------------------------------------------------------------------------|----------------------------------------------------------------------------------|
-| `unit-focused` | `./swiftui-tests.sh --unit` (optional `--lint`) | `bundle exec pod install` in module dir → `./test.sh <Module>` |
-| `area-focused` | `./swiftui-tests.sh --lint --all` | `./test.sh <Module>` **and** SPM scheme build for that product if `Package.swift` shares sources |
-| `full` | area-focused + sample SwiftUI build + any touched CI path | all three modules as needed + sample UIKit builds + `pod lib lint` for touched podspecs |
+| `unit-focused` | `./swiftui-tests.sh --unit` (optional `--lint`) | `./test.sh <Module>` |
+| `area-focused` | `./swiftui-tests.sh --lint --all` | `./test.sh <Module>` **and** SPM scheme build for that product |
+| `full` | area-focused + sample SwiftUI build + any touched CI path | all three modules as needed + sample UIKit builds |
 
 Work-type mapping: [change authoring](change-authoring-workflow.md).
 
@@ -34,11 +34,11 @@ Work-type mapping: [change authoring](change-authoring-workflow.md).
 
 ## Distribution path gate (blocking)
 
-Sources under `FirebaseDatabaseUI/Sources`, `FirebaseFirestoreUI/Sources`, and `FirebaseStorageUI/Sources` are consumed by **CocoaPods workspaces and SPM targets**. Closing `implementation` / `review` for those trees requires the CocoaPods test path **and**, when `Package.swift` or shared headers changed, the CI-equivalent SPM scheme build.
+Sources under `FirebaseDatabaseUI/Sources`, `FirebaseFirestoreUI/Sources`, and `FirebaseStorageUI/Sources` ship as SPM products. Closing `implementation` / `review` for those trees requires `./test.sh <Module>` **and**, when `Package.swift` or public headers changed, the CI-equivalent SPM scheme build.
 
-SwiftUI Auth sources under `FirebaseSwiftUI/**` are **SPM-only** for product delivery — use `./swiftui-tests.sh`, not CocoaPods.
+SwiftUI Auth sources under `FirebaseSwiftUI/**` are validated with `./swiftui-tests.sh`.
 
-Details: [SPM and CocoaPods workflow](../packaging/spm-and-cocoapods-workflow.md). Emulator project: [firebase testing project](firebase-testing-project.md).
+Details: [SPM workflow](../packaging/spm-workflow.md). Emulator project: [firebase testing project](firebase-testing-project.md).
 
 ## SwiftUI Auth tests
 
@@ -82,30 +82,27 @@ Project id / port defaults: [firebase testing project](firebase-testing-project.
 - **Never commit** permanent skips that disable CI-equivalent coverage without an [acceptable exception](change-authoring-workflow.md#acceptable-exceptions).
 - Xcode test focusing (`testFoo` only via IDE) is fine locally; agent gates should still re-run the scripted suite for the tier.
 
-## UIKit module tests (CocoaPods)
+## UIKit module tests
 
 <a id="uikit-module-tests"></a>
 
 ```bash
-cd FirebaseDatabaseUI   # or FirebaseFirestoreUI / FirebaseStorageUI
-bundle exec pod install
-cd ..
-./test.sh FirebaseDatabaseUI
+./test.sh FirebaseDatabaseUI   # or FirebaseFirestoreUI / FirebaseStorageUI
 ```
 
-`./test.sh` runs `xcodebuild` against `$module.xcworkspace` / scheme `$module`, iPhone simulator destination pinned in the script (`iPhone 17 Pro` as of authoring).
+`./test.sh` runs `xcodebuild test` on the package scheme `FirebaseUI-Package` with `-only-testing:<Module>Tests`, iPhone simulator destination pinned in the script (same pin as CI). Test targets are declared in `Package.swift`, so there is no dependency-install step; the script pipes into `xcpretty` under `pipefail`, so install it first (`gem install xcpretty`, as CI does).
 
-All three locally (also updates pod repos):
+All three locally:
 
 ```bash
 ./local_test.sh
 ```
 
-**Note:** `local_test.sh` pins **`iPhone 16 Pro`**, while `./test.sh` and CI module/`spm` jobs pin **`iPhone 17 Pro`**. Prefer `./test.sh` for agent gates so the destination matches CI.
+`local_test.sh` calls `./test.sh` for each module, so the destination matches CI.
 
 ## SPM scheme builds (UIKit products)
 
-CI `spm` jobs compile SPM products without the CocoaPods workspace:
+CI `spm` jobs compile each SPM product scheme on its own:
 
 ```bash
 xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator \
@@ -128,7 +125,7 @@ xcodebuild -project FirebaseSwiftUISample.xcodeproj -scheme FirebaseSwiftUISampl
   clean build ONLY_ACTIVE_ARCH=YES
 ```
 
-UIKit samples under `samples/swift` / `samples/objc` follow the same workflow file (CocoaPods install then `xcodebuild`; the Swift demo runs **`clean build test`**, ObjC runs **`clean build`**) — copy flags from CI rather than inventing them. See [samples CI](../ci-workflows/samples.md).
+UIKit samples under `samples/swift` / `samples/objc` follow the same workflow file (`xcodebuild -project` against SPM package references, no install step; the Swift demo runs **`clean build test`**, ObjC runs **`clean build`**) — copy flags from CI rather than inventing them. See [samples CI](../ci-workflows/samples.md).
 
 ## Lint / format
 

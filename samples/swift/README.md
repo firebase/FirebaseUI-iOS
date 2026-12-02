@@ -8,8 +8,7 @@ This directory contains Swift code samples demonstrating FirebaseUI Database and
 ``` bash
 git clone https://github.com/firebase/FirebaseUI-iOS.git
 cd FirebaseUI-iOS/samples/swift
-pod install
-open FirebaseUI-demo-swift.xcworkspace
+open FirebaseUI-demo-swift.xcodeproj
 ```
 
 ## Project Configuration

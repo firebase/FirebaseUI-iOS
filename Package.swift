@@ -140,6 +140,39 @@ let package = Package(
       ],
       path: "FirebaseStorageUI/SwiftBridge"
     ),
+    .testTarget(
+      name: "FirebaseDatabaseUITests",
+      dependencies: ["FirebaseDatabaseUI"],
+      path: "FirebaseDatabaseUI/FirebaseDatabaseUITests",
+      exclude: ["Info.plist"],
+      cSettings: [
+        .headerSearchPath("../Sources/Public/FirebaseDatabaseUI"),
+      ]
+    ),
+    .testTarget(
+      name: "FirebaseFirestoreUITests",
+      dependencies: [
+        "FirebaseFirestoreUI",
+        .product(name: "FirebaseFirestore", package: "firebase-ios-sdk"),
+      ],
+      path: "FirebaseFirestoreUI/FirebaseFirestoreUITests",
+      exclude: ["Info.plist"],
+      cSettings: [
+        .headerSearchPath("../Sources/Public/FirebaseFirestoreUI"),
+      ]
+    ),
+    .testTarget(
+      name: "FirebaseStorageUITests",
+      dependencies: [
+        "FirebaseStorageUI",
+        .product(name: "FirebaseStorage", package: "firebase-ios-sdk"),
+      ],
+      path: "FirebaseStorageUI/FirebaseStorageUITests",
+      exclude: ["Info.plist"],
+      cSettings: [
+        .headerSearchPath("../Sources/Public/FirebaseStorageUI"),
+      ]
+    ),
     .target(
       name: "FirebaseAuthUIComponents",
       dependencies: [],
