@@ -392,6 +392,8 @@ let configuration = AuthConfiguration(
 )
 ```
 
+To restyle or partly replace the default views, theme them with `.authTypography(_:)`, `.authTextFieldStyle(_:)` and `.authCTAButtonStyle(_:)`, swap in your own screens with the `AuthPickerView` content slots (`.pickerContent`, `.pickerDestination` and `.signedInContent`), and replace the reauthentication prompts with `.reauthContent`, while `AuthService` keeps handling navigation, MFA and account conflicts. See [Customizing Default Views](https://github.com/firebase/FirebaseUI-iOS/blob/main/FirebaseSwiftUI/README.md#customizing-default-views).
+
 If you want to keep the built-in buttons but use your own layout, call `authService.renderButtons()`.
 
 If you want a fully custom experience, build your own views and call methods such as:
