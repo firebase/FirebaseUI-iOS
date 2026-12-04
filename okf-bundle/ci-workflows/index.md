@@ -21,8 +21,8 @@ GitHub Actions job map for FirebaseUI-iOS. Local command ownership stays in [age
 
 ## Shared pins (as of authoring)
 
-* **Xcode 26.2** selected in module/sample/SwiftUI workflows
-* **Simulator:** `iPhone 17 Pro` for most test jobs; SwiftUI sample build uses `iPhone 17`
+* **Xcode 27.2** selected in module/sample/SwiftUI workflows
+* **Simulator:** `iPhone 18 Pro` for most test jobs; SwiftUI sample build uses `iPhone 17`
 * **Simulator prep script:** [`.github/workflows/scripts/prepare-ios-simulator.sh`](../../.github/workflows/scripts/prepare-ios-simulator.sh)
 
 When pins drift, update these OKF docs in the same change that updates CI — do not leave agents on stale device/Xcode names.

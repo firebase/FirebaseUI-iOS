@@ -25,7 +25,7 @@ Key types: `FUIArray`, `FUISortedArray`, `FUIIndexArray`, `FUITableViewDataSourc
 ```bash
 ./test.sh FirebaseDatabaseUI
 xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro'
+  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro'
 ```
 
 CI: [uikit-modules CI](../../ci-workflows/uikit-modules.md). Distribution: [SPM workflow](../../packaging/spm-workflow.md).

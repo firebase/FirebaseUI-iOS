@@ -68,7 +68,7 @@ When `Package.swift` or UIKit module sources change:
 
 ```bash
 xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro'
+  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro'
 # FirebaseFirestoreUI / FirebaseStorageUI as needed
 ```
 

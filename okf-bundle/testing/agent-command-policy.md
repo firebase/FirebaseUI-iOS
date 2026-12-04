@@ -32,15 +32,15 @@ Single source for **which shell commands agents may run** in this repo. Test det
 | SwiftFormat lint | `./lint-swift.sh` or `./swiftui-tests.sh --lint …` | `swiftformat` on arbitrary paths outside the script; inventing SwiftLint |
 | SwiftFormat write | `./format-swift.sh` | formatting ObjC UIKit sources with SwiftFormat |
 | SPM package list / scheme discover | `xcodebuild -list` (repo root) | assuming scheme names from other repos |
-| SPM UIKit product compile check | `xcodebuild -scheme FirebaseDatabaseUI\|FirebaseFirestoreUI\|FirebaseStorageUI -sdk iphonesimulator -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro'` (matches CI `spm` jobs) | random device names; building macOS/watchOS |
+| SPM UIKit product compile check | `xcodebuild -scheme FirebaseDatabaseUI\|FirebaseFirestoreUI\|FirebaseStorageUI -sdk iphonesimulator -destination 'platform=iOS Simulator,OS=latest,name=iPhone 18 Pro'` (matches CI `spm` jobs) | random device names; building macOS/watchOS |
 | SPM SwiftUI package unit tests | `./swiftui-tests.sh --unit` (preferred) — wraps `xcodebuild test -scheme FirebaseUI-Package` | `swift test` (this package is iOS-simulator backed) |
 | Sample app builds | allowlisted sample `xcodebuild` in [running tests § samples](running-tests.md#sample-builds) | opening Xcode GUI as the agent gate |
 | Release / staging | **human-only** — [`release-swift.sh`](../../release-swift.sh) | agents must not run release scripts unless the user explicitly requests |
 
 ### Host / toolchain assumptions
 
-- **Xcode:** CI pins **Xcode 26.2** for current workflows (see [CI workflows](../ci-workflows/index.md)). Prefer that version locally when available.
-- **Default simulator name:** `iPhone 17 Pro` for module/SwiftUI tests; sample SwiftUI workflow uses `iPhone 17`. Prefer `./swiftui-tests.sh` / `./test.sh` over inventing destinations.
+- **Xcode:** CI pins **Xcode 27.2** for current workflows (see [CI workflows](../ci-workflows/index.md)). Prefer that version locally when available.
+- **Default simulator name:** `iPhone 18 Pro` for module/SwiftUI tests; sample SwiftUI workflow uses `iPhone 17`. Prefer `./swiftui-tests.sh` / `./test.sh` over inventing destinations.
 - **Simulator prep:** [`.github/workflows/scripts/prepare-ios-simulator.sh`](../../.github/workflows/scripts/prepare-ios-simulator.sh) is invoked by `swiftui-tests.sh` and CI — do not replace it with ad-hoc `simctl` boot loops unless debugging that script itself.
 
 ## Forbidden (always)
