@@ -3,28 +3,19 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0DE5A3E2EF0000000000020 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE5A3E2EF0000000000010 /* FirebaseAuth */; };
+		C0DE5A3E2EF0000000000021 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE5A3E2EF0000000000011 /* FirebaseDatabase */; };
+		C0DE5A3E2EF0000000000022 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE5A3E2EF0000000000012 /* FirebaseStorage */; };
+		C0DE5A3E2EF0000000000023 /* FirebaseDatabaseUI in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE5A3E2EF0000000000013 /* FirebaseDatabaseUI */; };
+		C0DE5A3E2EF0000000000024 /* FirebaseStorageUI in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE5A3E2EF0000000000014 /* FirebaseStorageUI */; };
 		8D7D5DC11D9D9536006C1857 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8D7D5DC01D9D9536006C1857 /* GoogleService-Info.plist */; };
 		8D7F86B51D9DAA0100C2A122 /* FUIStorageViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D7F86B41D9DAA0100C2A122 /* FUIStorageViewController.m */; };
 		C30AEB0A1ED610740084E328 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C30AEB071ED610740084E328 /* Main.storyboard */; };
 		C30AEB0B1ED610780084E328 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C30AEB0D1ED610780084E328 /* Localizable.strings */; };
-		C329B1B21DAD6E5100059A13 /* FUICustomEmailEntryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C329B1B01DAD6E5100059A13 /* FUICustomEmailEntryViewController.m */; };
-		C329B1B31DAD6E5100059A13 /* FUICustomEmailEntryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C329B1B11DAD6E5100059A13 /* FUICustomEmailEntryViewController.xib */; };
-		C34FC1FE1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C34FC1FC1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.m */; };
-		C34FC1FF1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C34FC1FD1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.xib */; };
-		C375CB181D935D1F002EECD3 /* FUICustomAuthPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C375CB161D935D1F002EECD3 /* FUICustomAuthPickerViewController.m */; };
-		C375CB191D935D1F002EECD3 /* FUICustomAuthPickerViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C375CB171D935D1F002EECD3 /* FUICustomAuthPickerViewController.xib */; };
-		C375CB1C1D943D5F002EECD3 /* FUICustomAuthDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C375CB1B1D943D5F002EECD3 /* FUICustomAuthDelegate.m */; };
-		C3A8B7C11DAF073400CDF0ED /* FUICustomPasswordSignInViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C3A8B7BF1DAF073400CDF0ED /* FUICustomPasswordSignInViewController.m */; };
-		C3A8B7C21DAF073400CDF0ED /* FUICustomPasswordSignInViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C3A8B7C01DAF073400CDF0ED /* FUICustomPasswordSignInViewController.xib */; };
-		C3A8B7C61DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C3A8B7C41DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.m */; };
-		C3A8B7C71DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C3A8B7C51DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.xib */; };
-		C3A8B7CB1DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C3A8B7C91DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.m */; };
-		C3A8B7CC1DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C3A8B7CA1DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.xib */; };
-		C3AC675E1D81FE6B00FC956D /* FUIAuthViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C3AC67531D81FE6B00FC956D /* FUIAuthViewController.m */; };
 		C3AC675F1D81FE6B00FC956D /* FUIChatMessage.m in Sources */ = {isa = PBXBuildFile; fileRef = C3AC67561D81FE6B00FC956D /* FUIChatMessage.m */; };
 		C3AC67601D81FE6B00FC956D /* FUIChatMessageDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = C3AC67581D81FE6B00FC956D /* FUIChatMessageDataSource.m */; };
 		C3AC67611D81FE6B00FC956D /* FUIChatMessageTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C3AC675A1D81FE6B00FC956D /* FUIChatMessageTableViewCell.m */; };
@@ -107,9 +98,6 @@
 		C30AECCF1EDE25C00084E328 /* es-MX */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-MX"; path = "es-MX.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		C30AECD01EDE25D80084E328 /* es-NI */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-NI"; path = "es-NI.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		C30AECD11EDE25E30084E328 /* es-PA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-PA"; path = "es-PA.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		C329B1AF1DAD6E5100059A13 /* FUICustomEmailEntryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUICustomEmailEntryViewController.h; sourceTree = "<group>"; };
-		C329B1B01DAD6E5100059A13 /* FUICustomEmailEntryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUICustomEmailEntryViewController.m; sourceTree = "<group>"; };
-		C329B1B11DAD6E5100059A13 /* FUICustomEmailEntryViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FUICustomEmailEntryViewController.xib; sourceTree = "<group>"; };
 		C3490EA91EDE261800CD416B /* es-PE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-PE"; path = "es-PE.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		C3490EAA1EDE262000CD416B /* es-PR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-PR"; path = "es-PR.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		C3490EAB1EDE262B00CD416B /* es-US */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-US"; path = "es-US.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -122,14 +110,6 @@
 		C3490EB21EDE266C00CD416B /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C3490EB31EDE267500CD416B /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C3490EB41EDE268500CD416B /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
-		C34FC1FB1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUICustomPasswordVerificationViewController.h; sourceTree = "<group>"; };
-		C34FC1FC1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUICustomPasswordVerificationViewController.m; sourceTree = "<group>"; };
-		C34FC1FD1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FUICustomPasswordVerificationViewController.xib; sourceTree = "<group>"; };
-		C375CB151D935D1F002EECD3 /* FUICustomAuthPickerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUICustomAuthPickerViewController.h; sourceTree = "<group>"; };
-		C375CB161D935D1F002EECD3 /* FUICustomAuthPickerViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUICustomAuthPickerViewController.m; sourceTree = "<group>"; };
-		C375CB171D935D1F002EECD3 /* FUICustomAuthPickerViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FUICustomAuthPickerViewController.xib; sourceTree = "<group>"; };
-		C375CB1A1D943D5F002EECD3 /* FUICustomAuthDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUICustomAuthDelegate.h; sourceTree = "<group>"; };
-		C375CB1B1D943D5F002EECD3 /* FUICustomAuthDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUICustomAuthDelegate.m; sourceTree = "<group>"; };
 		C383C4521EE2754F002A4204 /* es-PY */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-PY"; path = "es-PY.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		C389F5B51EEA099B00D63A34 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C389F5B61EEA09A000D63A34 /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -137,17 +117,6 @@
 		C389F5B81EEA09BC00D63A34 /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C389F5B91EEA09D000D63A34 /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C389F5BA1EEA09DD00D63A34 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/Localizable.strings; sourceTree = "<group>"; };
-		C3A8B7BE1DAF073400CDF0ED /* FUICustomPasswordSignInViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUICustomPasswordSignInViewController.h; sourceTree = "<group>"; };
-		C3A8B7BF1DAF073400CDF0ED /* FUICustomPasswordSignInViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUICustomPasswordSignInViewController.m; sourceTree = "<group>"; };
-		C3A8B7C01DAF073400CDF0ED /* FUICustomPasswordSignInViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FUICustomPasswordSignInViewController.xib; sourceTree = "<group>"; };
-		C3A8B7C31DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUICustomPasswordSignUpViewController.h; sourceTree = "<group>"; };
-		C3A8B7C41DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUICustomPasswordSignUpViewController.m; sourceTree = "<group>"; };
-		C3A8B7C51DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FUICustomPasswordSignUpViewController.xib; sourceTree = "<group>"; };
-		C3A8B7C81DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUICustomPasswordRecoveryViewController.h; sourceTree = "<group>"; };
-		C3A8B7C91DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUICustomPasswordRecoveryViewController.m; sourceTree = "<group>"; };
-		C3A8B7CA1DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FUICustomPasswordRecoveryViewController.xib; sourceTree = "<group>"; };
-		C3AC67521D81FE6B00FC956D /* FUIAuthViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUIAuthViewController.h; sourceTree = "<group>"; };
-		C3AC67531D81FE6B00FC956D /* FUIAuthViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUIAuthViewController.m; sourceTree = "<group>"; };
 		C3AC67551D81FE6B00FC956D /* FUIChatMessage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUIChatMessage.h; sourceTree = "<group>"; };
 		C3AC67561D81FE6B00FC956D /* FUIChatMessage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FUIChatMessage.m; sourceTree = "<group>"; };
 		C3AC67571D81FE6B00FC956D /* FUIChatMessageDataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FUIChatMessageDataSource.h; sourceTree = "<group>"; };
@@ -175,19 +144,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0DE5A3E2EF0000000000020 /* FirebaseAuth in Frameworks */,
+				C0DE5A3E2EF0000000000021 /* FirebaseDatabase in Frameworks */,
+				C0DE5A3E2EF0000000000022 /* FirebaseStorage in Frameworks */,
+				C0DE5A3E2EF0000000000023 /* FirebaseDatabaseUI in Frameworks */,
+				C0DE5A3E2EF0000000000024 /* FirebaseStorageUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		54B9F7E49B62231ABC826A36 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
 		8D7D5DC51D9DA075006C1857 /* Storage */ = {
 			isa = PBXGroup;
 			children = (
@@ -209,40 +176,10 @@
 		C3AC67501D81FE6B00FC956D /* Samples */ = {
 			isa = PBXGroup;
 			children = (
-				C3AC67511D81FE6B00FC956D /* Auth */,
 				C3AC67541D81FE6B00FC956D /* Chat */,
 				8D7D5DC51D9DA075006C1857 /* Storage */,
 			);
 			path = Samples;
-			sourceTree = "<group>";
-		};
-		C3AC67511D81FE6B00FC956D /* Auth */ = {
-			isa = PBXGroup;
-			children = (
-				C3AC67521D81FE6B00FC956D /* FUIAuthViewController.h */,
-				C3AC67531D81FE6B00FC956D /* FUIAuthViewController.m */,
-				C375CB1A1D943D5F002EECD3 /* FUICustomAuthDelegate.h */,
-				C375CB1B1D943D5F002EECD3 /* FUICustomAuthDelegate.m */,
-				C375CB151D935D1F002EECD3 /* FUICustomAuthPickerViewController.h */,
-				C375CB161D935D1F002EECD3 /* FUICustomAuthPickerViewController.m */,
-				C375CB171D935D1F002EECD3 /* FUICustomAuthPickerViewController.xib */,
-				C329B1AF1DAD6E5100059A13 /* FUICustomEmailEntryViewController.h */,
-				C329B1B01DAD6E5100059A13 /* FUICustomEmailEntryViewController.m */,
-				C329B1B11DAD6E5100059A13 /* FUICustomEmailEntryViewController.xib */,
-				C3A8B7C81DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.h */,
-				C3A8B7C91DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.m */,
-				C3A8B7CA1DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.xib */,
-				C3A8B7BE1DAF073400CDF0ED /* FUICustomPasswordSignInViewController.h */,
-				C3A8B7BF1DAF073400CDF0ED /* FUICustomPasswordSignInViewController.m */,
-				C3A8B7C01DAF073400CDF0ED /* FUICustomPasswordSignInViewController.xib */,
-				C3A8B7C31DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.h */,
-				C3A8B7C41DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.m */,
-				C3A8B7C51DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.xib */,
-				C34FC1FB1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.h */,
-				C34FC1FC1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.m */,
-				C34FC1FD1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.xib */,
-			);
-			path = Auth;
 			sourceTree = "<group>";
 		};
 		C3AC67541D81FE6B00FC956D /* Chat */ = {
@@ -267,7 +204,6 @@
 				8D7D5DC01D9D9536006C1857 /* GoogleService-Info.plist */,
 				D81A05F21B86A78700498183 /* FirebaseUI-demo-objc */,
 				D81A05F11B86A78700498183 /* Products */,
-				54B9F7E49B62231ABC826A36 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -322,6 +258,13 @@
 			dependencies = (
 			);
 			name = "FirebaseUI-demo-objc";
+			packageProductDependencies = (
+				C0DE5A3E2EF0000000000010 /* FirebaseAuth */,
+				C0DE5A3E2EF0000000000011 /* FirebaseDatabase */,
+				C0DE5A3E2EF0000000000012 /* FirebaseStorage */,
+				C0DE5A3E2EF0000000000013 /* FirebaseDatabaseUI */,
+				C0DE5A3E2EF0000000000014 /* FirebaseStorageUI */,
+			);
 			productName = "FirebaseUI-demo-objc";
 			productReference = D81A05F01B86A78700498183 /* FirebaseUI-demo-objc.app */;
 			productType = "com.apple.product-type.application";
@@ -440,6 +383,10 @@
 				lt,
 				sl,
 			);
+			packageReferences = (
+				C0DE5A3E2EF0000000000002 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				C0DE5A3E2EF0000000000001 /* XCLocalSwiftPackageReference "../.." */,
+			);
 			mainGroup = D81A05E71B86A78700498183;
 			productRefGroup = D81A05F11B86A78700498183 /* Products */;
 			projectDirPath = "";
@@ -455,16 +402,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C3A8B7C21DAF073400CDF0ED /* FUICustomPasswordSignInViewController.xib in Resources */,
 				C30AEB0B1ED610780084E328 /* Localizable.strings in Resources */,
 				C30AEB0A1ED610740084E328 /* Main.storyboard in Resources */,
-				C34FC1FF1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.xib in Resources */,
 				C3AC67621D81FE6B00FC956D /* FUIChatMessageTableViewCell.xib in Resources */,
-				C3A8B7CC1DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.xib in Resources */,
 				D81A06011B86A78700498183 /* Images.xcassets in Resources */,
-				C329B1B31DAD6E5100059A13 /* FUICustomEmailEntryViewController.xib in Resources */,
-				C3A8B7C71DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.xib in Resources */,
-				C375CB191D935D1F002EECD3 /* FUICustomAuthPickerViewController.xib in Resources */,
 				8D7D5DC11D9D9536006C1857 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -477,22 +418,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				D81A05F91B86A78700498183 /* FUIAppDelegate.m in Sources */,
-				C3A8B7CB1DB1454D00CDF0ED /* FUICustomPasswordRecoveryViewController.m in Sources */,
-				C375CB181D935D1F002EECD3 /* FUICustomAuthPickerViewController.m in Sources */,
-				C3A8B7C11DAF073400CDF0ED /* FUICustomPasswordSignInViewController.m in Sources */,
-				C375CB1C1D943D5F002EECD3 /* FUICustomAuthDelegate.m in Sources */,
-				C34FC1FE1DB17C8B009ED69A /* FUICustomPasswordVerificationViewController.m in Sources */,
 				C3F23ED01D80F58A0020509F /* FUISamplesViewController.m in Sources */,
 				C3AC67631D81FE6B00FC956D /* FUIChatViewController.m in Sources */,
 				C3AC67611D81FE6B00FC956D /* FUIChatMessageTableViewCell.m in Sources */,
 				C3AC67601D81FE6B00FC956D /* FUIChatMessageDataSource.m in Sources */,
-				C3A8B7C61DB027D200CDF0ED /* FUICustomPasswordSignUpViewController.m in Sources */,
 				C3AC675F1D81FE6B00FC956D /* FUIChatMessage.m in Sources */,
 				D81A05F61B86A78700498183 /* main.m in Sources */,
 				C3AC67661D82002F00FC956D /* FUISample.m in Sources */,
 				8D7F86B51D9DAA0100C2A122 /* FUIStorageViewController.m in Sources */,
-				C329B1B21DAD6E5100059A13 /* FUICustomEmailEntryViewController.m in Sources */,
-				C3AC675E1D81FE6B00FC956D /* FUIAuthViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -641,7 +574,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -689,7 +622,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
@@ -702,26 +635,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "FirebaseUI-demo-objc/FirebaseUI-demo-objc.entitlements";
 				DEVELOPMENT_TEAM = VRCYNN3G94;
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"${PODS_ROOT}/Firebase/Core/Sources",
-					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/Firebase\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseAnalytics\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseAuth\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseCore\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseDatabase\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseInstanceID\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseStorage\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseUI\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleSignIn\"",
-					"\"${PODS_ROOT}/Headers/Public/TwitterCore\"",
-					"\"${PODS_ROOT}/Headers/Public/TwitterKit\"",
-					"\"${PODS_ROOT}/Headers/Public/GTMSessionFetcher\"",
-				);
 				INFOPLIST_FILE = "FirebaseUI-demo-objc/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.google.firebase.FirebaseUI-demo-objc3";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -735,26 +650,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "FirebaseUI-demo-objc/FirebaseUI-demo-objc.entitlements";
 				DEVELOPMENT_TEAM = VRCYNN3G94;
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"${PODS_ROOT}/Firebase/Core/Sources",
-					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/Firebase\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseAnalytics\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseAuth\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseCore\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseDatabase\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseInstanceID\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseStorage\"",
-					"\"${PODS_ROOT}/Headers/Public/FirebaseUI\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleSignIn\"",
-					"\"${PODS_ROOT}/Headers/Public/TwitterCore\"",
-					"\"${PODS_ROOT}/Headers/Public/TwitterKit\"",
-					"\"${PODS_ROOT}/Headers/Public/GTMSessionFetcher\"",
-				);
 				INFOPLIST_FILE = "FirebaseUI-demo-objc/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.google.firebase.FirebaseUI-demo-objc3";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -784,6 +681,50 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C0DE5A3E2EF0000000000001 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C0DE5A3E2EF0000000000002 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.14.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C0DE5A3E2EF0000000000010 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0DE5A3E2EF0000000000002 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		C0DE5A3E2EF0000000000011 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0DE5A3E2EF0000000000002 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		C0DE5A3E2EF0000000000012 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0DE5A3E2EF0000000000002 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		C0DE5A3E2EF0000000000013 /* FirebaseDatabaseUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FirebaseDatabaseUI;
+		};
+		C0DE5A3E2EF0000000000014 /* FirebaseStorageUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FirebaseStorageUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D81A05E81B86A78700498183 /* Project object */;
 }

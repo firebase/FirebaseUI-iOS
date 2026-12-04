@@ -14,10 +14,10 @@ Workflow: [`.github/workflows/sample.yml`](../../.github/workflows/sample.yml).
 
 | Job | Area | Notes |
 |-----|------|-------|
-| `swiftui` | `samples/swiftui/FirebaseSwiftUISample` | `xcodebuild` **build**; destination `iPhone 17` |
-| `swift` | `samples/swift` (`FirebaseUI-demo-swift`) | CocoaPods install then `xcodebuild` **`clean build test`**; destination `iPhone 17 Pro` |
-| `objc` | `samples/objc` (`FirebaseUI-demo-objc`) | CocoaPods install then `xcodebuild` **`clean build`**; destination `iPhone 17 Pro` |
+| `swiftui` | `samples/swiftui/FirebaseSwiftUISample` | `xcodebuild` **`clean build`**; destination `iPhone 17` |
+| `swift` | `samples/swift` (`FirebaseUI-demo-swift`) | `xcodebuild -project FirebaseUI-demo-swift.xcodeproj` **`clean build test`** (SPM package refs, no dependency-install step); destination `iPhone 17 Pro` |
+| `objc` | `samples/objc` (`FirebaseUI-demo-objc`) | `xcodebuild -project FirebaseUI-demo-objc.xcodeproj` **`clean build`** (SPM package refs, no dependency-install step); destination `iPhone 17 Pro` |
 
-Copy **exact** `xcodebuild` / `pod` steps from the workflow when validating sample changes locally — [running tests § samples](../testing/running-tests.md#sample-builds).
+Copy **exact** `xcodebuild` steps from the workflow when validating sample changes locally — [running tests § samples](../testing/running-tests.md#sample-builds).
 
 Samples are CI smoke checks for the demo apps (the Swift UIKit sample also runs its test target). They are not a substitute for `./swiftui-tests.sh` or `./test.sh`.

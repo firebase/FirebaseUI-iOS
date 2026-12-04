@@ -10,11 +10,11 @@ Agent-oriented knowledge for this repository. Prefer these docs over improvised 
 
 # Testing
 
-- [Agent command policy](/testing/agent-command-policy.md) — allowlisted shell commands (install, lint, unit, integration, UI, CocoaPods)
+- [Agent command policy](/testing/agent-command-policy.md) — allowlisted shell commands (lint, unit, integration, UI, UIKit modules)
 - [Change authoring workflow](/testing/change-authoring-workflow.md) — verified change loop (unit-focused → area-focused review → commit); [§ validation evidence (blocking)](testing/change-authoring-workflow.md#validation-evidence-blocking)
 - [Iteration vocabulary](/testing/iteration-vocabulary.md) — work type, tier, and queue field identifiers
 - [Running tests](/testing/running-tests.md) — canonical SwiftUI and UIKit test commands, narrowing, emulator
-- [Validation checklist](/testing/validation-checklist.md) — lint, SPM package tests, CocoaPods module tests, samples, pod lint
+- [Validation checklist](/testing/validation-checklist.md) — lint, SPM package tests, UIKit module tests, samples
 - [Coverage design](/testing/coverage-design.md) — where coverage is produced and how to treat it
 - [Firebase testing project](/testing/firebase-testing-project.md) — Auth emulator project id, ports, local vs CI
 
@@ -24,8 +24,8 @@ Agent-oriented knowledge for this repository. Prefer these docs over improvised 
 
 # Packaging
 
-- [SPM and CocoaPods workflow](/packaging/spm-and-cocoapods-workflow.md) — dual distribution rules, product matrix, release scripts
-- [SPM / CocoaPods work queue](/packaging/spm-cocoapods-work-queue.md) — ephemeral dual-distribution tracker
+- [SPM workflow](/packaging/spm-workflow.md) — SPM-only distribution rules, product matrix, release scripts
+- [SPM work queue](/packaging/spm-work-queue.md) — ephemeral distribution tracker
 
 # Packages
 
