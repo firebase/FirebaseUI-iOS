@@ -11,6 +11,12 @@ updates:
       semver-patch-days: 7
     labels:
       - 'dependencies'
+    ignore:
+      # facebook-ios-sdk 19 fails to build (FBAEMKit private.swiftinterface:
+      # "expected type" on FBGraphRequestCompletion) and moving the major in
+      # Package.swift changes what consumers resolve. Revisit at next breaking release.
+      - dependency-name: 'github.com/facebook/facebook-ios-sdk'
+        update-types: ['version-update:semver-major']
     groups:
       swift-minor-patch:
         update-types:
