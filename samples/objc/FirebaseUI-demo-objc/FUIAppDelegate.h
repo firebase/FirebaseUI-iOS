@@ -18,6 +18,11 @@
 
 @interface FUIAppDelegate : UIResponder <UIApplicationDelegate>
 
+@end
+
+/// Owns the window for the scene declared in Info.plist, which loads Main.storyboard.
+@interface FUISceneDelegate : UIResponder <UIWindowSceneDelegate>
+
 @property (strong, nonatomic) UIWindow *window;
 
 @end
