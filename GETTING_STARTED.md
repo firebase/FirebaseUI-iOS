@@ -25,7 +25,7 @@ FirebaseUI authentication is now delivered as Swift Package Manager packages for
    - `FirebasePhoneAuthSwiftUI`
    - `FirebaseTwitterSwiftUI`
    - `FirebaseOAuthSwiftUI`
-5. Make sure your app targets iOS 17 or later.
+5. Make sure your app targets iOS 17 or later and builds with Swift 6.0 or later.
 
 Then configure Firebase when your app launches:
 
@@ -95,8 +95,15 @@ You must enable the providers you want to support in **Authentication > Sign-in 
 2. Add email sign-in to your `AuthService`:
 
 ```swift
- let authService = AuthService()
+let authService = AuthService()
   .withEmailSignIn()
+```
+
+Sign-up only asks for an email and password by default. To also ask for a name and save it as the account's display name, pass `requireDisplayName: true`. To let only existing accounts sign in, pass `allowNewEmailAccounts: false`, which hides the sign-up option:
+
+```swift
+let authService = AuthService()
+  .withEmailSignIn(requireDisplayName: true)
 ```
 
 ### Email link authentication
@@ -105,7 +112,7 @@ To use passwordless email link sign-in:
 
 1. Enable **Email link (passwordless sign-in)** in the Firebase console.
 2. Add the link domain to **Authorized domains**.
-3. If you build custom views, call `authService.handleSignInLink(url:)` when the link opens your app.
+3. If you build custom views, call `authService.handleSignInLink(url:)` when the link opens your app. `AuthPickerView` does this for you.
 
 Then configure `ActionCodeSettings` and pass it into `AuthConfiguration` and register the provider:
 
@@ -128,6 +135,8 @@ let authService = AuthService(configuration: configuration)
   .withEmailLinkSignIn()
 ```
 
+When a link is opened on a different device from the one that requested it, `AuthPickerView` asks the user to confirm their email address before signing in. In custom views, the link is stored in `authService.pendingEmailLink`; finish with `authService.confirmEmailLinkSignIn(email:)`. To only accept links on the device that requested them, use `.withEmailLinkSignIn(forceSameDevice: true)`.
+
 ### Apple
 
 To use Sign in with Apple:
@@ -139,7 +148,7 @@ To use Sign in with Apple:
 Then register the provider:
 
 ```swift
- let authService = AuthService()
+let authService = AuthService()
   .withAppleSignIn()
 ```
 
@@ -154,7 +163,7 @@ To use Google Sign-In:
 Then register the provider:
 
 ```swift
- let authService = AuthService()
+let authService = AuthService()
   .withGoogleSignIn()
 ```
 
@@ -167,11 +176,14 @@ To use Facebook Login:
 3. Add `fb{your-app-id}` to **URL Types** in your Xcode target.
 4. Add `FacebookAppID` and `FacebookDisplayName` to `Info.plist`.
 5. Enable Keychain Sharing in Xcode.
+6. Initialize the Facebook SDK at launch, as shown in `Handle provider callbacks` below.
+
+FirebaseUI uses Facebook Limited Login when the user hasn't authorized App Tracking Transparency, and classic login when they have.
 
 Then register the provider:
 
 ```swift
- let authService = AuthService()
+let authService = AuthService()
   .withFacebookSignIn()
 ```
 
@@ -184,12 +196,12 @@ To use phone authentication:
 3. Enable Push Notifications in Xcode.
 4. Add your Firebase **Encoded App ID** as a URL scheme for reCAPTCHA fallback.
 
-Phone auth also needs the APNs token and reCAPTCHA URL handlers shown in `Handle provider callbacks` below. Add those methods to the same `AppDelegate` you use for `FirebaseApp.configure()`.
+Phone auth also needs the APNs token, remote notification and reCAPTCHA URL handlers shown in `Handle provider callbacks` below. Add those methods to the same `AppDelegate` you use for `FirebaseApp.configure()`.
 
 Then register the provider:
 
 ```swift
- let authService = AuthService()
+let authService = AuthService()
   .withPhoneSignIn()
 ```
 
@@ -203,7 +215,7 @@ To use Twitter Login:
 Then register the provider:
 
 ```swift
- let authService = AuthService()
+let authService = AuthService()
   .withTwitterSignIn()
 ```
 
@@ -212,7 +224,7 @@ Then register the provider:
 FirebaseUI also supports built-in OAuth providers such as GitHub, Microsoft, and Yahoo, as well as custom OIDC providers configured in Firebase Authentication.
 
 ```swift
- let authService = AuthService()
+let authService = AuthService()
   .withOAuthSignIn(OAuthProviderSwift.github())
   .withOAuthSignIn(OAuthProviderSwift.microsoft())
   .withOAuthSignIn(OAuthProviderSwift.yahoo())
@@ -236,15 +248,31 @@ let authService = AuthService()
 
 ### Handle provider callbacks
 
-If you use Google Sign-In, Facebook Login, phone authentication, or email link flows, merge the following imports and methods into the same `AppDelegate` you use for `FirebaseApp.configure()`.
+If you use Google Sign-In, Facebook Login, or phone authentication, merge the following imports and methods into the same `AppDelegate` you use for `FirebaseApp.configure()`. Keep only the parts for the providers you use. Email links need no `AppDelegate` code: `AuthPickerView` handles them through `onOpenURL`.
 
 ```swift
 import FacebookCore
 import FirebaseAuth
+import FirebaseCore
 import GoogleSignIn
 import UIKit
 
 class AppDelegate: NSObject, UIApplicationDelegate {
+  func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+  ) -> Bool {
+    FirebaseApp.configure()
+
+    // Facebook Login
+    ApplicationDelegate.shared.application(
+      application,
+      didFinishLaunchingWithOptions: launchOptions
+    )
+    return true
+  }
+
+  // Phone authentication
   func application(
     _ application: UIApplication,
     didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
@@ -254,6 +282,20 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     #else
     Auth.auth().setAPNSToken(deviceToken, type: .prod)
     #endif
+  }
+
+  // Phone authentication
+  func application(
+    _ application: UIApplication,
+    didReceiveRemoteNotification notification: [AnyHashable: Any],
+    fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+  ) {
+    if Auth.auth().canHandleNotification(notification) {
+      completionHandler(.noData)
+      return
+    }
+    // Handle your app's own notifications here.
+    completionHandler(.noData)
   }
 
   func application(
@@ -376,21 +418,29 @@ You can customize the authentication experience in a few different ways.
 
 Use `AuthConfiguration` to configure behavior such as:
 
+- Logo and language of the sign-in screens
+- Whether users can dismiss the sign-in sheet (cancel button and swipe to dismiss)
 - Terms of service and privacy policy URLs
 - Custom localized strings bundle
-- Email link configuration
+- Email link and email verification settings
 - Anonymous user upgrades
-- MFA support
+- MFA support, the allowed second factors and the TOTP issuer name
 
 ```swift
 let configuration = AuthConfiguration(
+  shouldHideCancelButton: true,
+  interactiveDismissEnabled: false,
   shouldAutoUpgradeAnonymousUsers: true,
   customStringsBundle: .main,
   tosUrl: URL(string: "https://example.com/terms"),
   privacyPolicyUrl: URL(string: "https://example.com/privacy"),
-  mfaEnabled: true
+  mfaEnabled: true,
+  allowedSecondFactors: [.sms, .totp],
+  mfaIssuer: "Your App"
 )
 ```
+
+See [AuthConfiguration](https://github.com/firebase/FirebaseUI-iOS/blob/main/FirebaseSwiftUI/README.md#authconfiguration) for every option.
 
 To restyle or partly replace the default views, theme them with `.authTypography(_:)`, `.authTextFieldStyle(_:)` and `.authCTAButtonStyle(_:)`, swap in your own screens with the `AuthPickerView` content slots (`.pickerContent`, `.pickerDestination` and `.signedInContent`), and replace the reauthentication prompts with `.reauthContent`, while `AuthService` keeps handling navigation, MFA and account conflicts. See [Customizing Default Views](https://github.com/firebase/FirebaseUI-iOS/blob/main/FirebaseSwiftUI/README.md#customizing-default-views).
 
@@ -400,11 +450,15 @@ If you want a fully custom experience, build your own views and call methods suc
 
 - `authService.signIn(_:)`
 - `authService.signIn(email:password:)`
-- `authService.createUser(email:password:)`
+- `authService.createUser(email:password:displayName:)`
+- `authService.sendEmailSignInLink(email:)` and `authService.handleSignInLink(url:)`
 - `authService.verifyPhoneNumber(phoneNumber:)`
 - `authService.signInWithPhoneNumber(verificationID:verificationCode:)`
+- `authService.triggerSignIn(for:)`, to start sign-in with one of `authService.registeredProviders` without rendering its button
 
-You can also register your own provider button by conforming to `AuthProviderUI` and calling `authService.registerProvider(providerWithButton:)`.
+Most sign-in methods return a `SignInOutcome`: `.signedIn` when sign-in finished, or `.mfaRequired` when the user must complete a second factor first.
+
+You can also register your own provider button by conforming to `AuthProviderUI` and calling `authService.registerProvider(providerWithButton:)`. See [Usage with Custom Views](https://github.com/firebase/FirebaseUI-iOS/blob/main/FirebaseSwiftUI/README.md#usage-with-custom-views).
 
 ## Next steps
 
