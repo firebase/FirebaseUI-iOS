@@ -19,7 +19,7 @@
 @import FirebaseStorageUI;
 
 #import "FUIStorageViewController.h"
-#import <FirebaseStorage/FirebaseStorage-Swift.h>
+@import FirebaseStorage;
 
 @interface FUIStorageViewController ()
 @property (nonatomic, strong) IBOutlet UIImageView *imageView;

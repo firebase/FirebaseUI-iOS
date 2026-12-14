@@ -1,20 +1,17 @@
 #!/usr/bin/env bash
 
-set -euxo pipefail
+# Runs the unit tests for one UIKit module through the Swift package.
+# Usage: ./test.sh FirebaseDatabaseUI|FirebaseFirestoreUI|FirebaseStorageUI
 
-EXIT_STATUS=0
+set -euxo pipefail
 
 module_name="$1"
 
-pushd "$module_name";
-(xcodebuild \
-  -workspace "$module_name.xcworkspace" \
-  -scheme "$module_name" \
+xcodebuild \
+  -scheme FirebaseUI-Package \
   -sdk iphonesimulator \
   -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro' \
-  clean build test \
+  -only-testing:"${module_name}Tests" \
+  test \
   ONLY_ACTIVE_ARCH=YES \
-  | xcpretty) || EXIT_STATUS=$?;
-popd;
-
-exit $EXIT_STATUS
+  | xcpretty

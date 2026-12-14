@@ -74,5 +74,5 @@ Not slotted: `LegacySignInRecoveryView` (its own sheet, outside `pickerDestinati
 
 ## Related
 
-* [SPM and CocoaPods workflow](../../packaging/spm-and-cocoapods-workflow.md) — Auth is SPM-only for consumers
+* [SPM workflow](../../packaging/spm-workflow.md) — distribution rules and product matrix
 * [`.agents/skills/firebaseui-ios-getting-started/SKILL.md`](../../../.agents/skills/firebaseui-ios-getting-started/SKILL.md) — getting-started skill (user docs adjacent)

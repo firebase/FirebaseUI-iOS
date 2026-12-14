@@ -1,6 +1,6 @@
 # Testing
 
-* [Agent command policy](agent-command-policy.md) — **read before any shell command** (Ruby/CocoaPods, SwiftFormat, `swiftui-tests.sh`, `test.sh`, allowlisted `xcodebuild`)
+* [Agent command policy](agent-command-policy.md) — **read before any shell command** (SwiftFormat, `swiftui-tests.sh`, `test.sh`, allowlisted `xcodebuild`)
 * [Documentation/commit policy](../documentation-policy.md) — durable vs ephemeral, OKF scan
 * [Change authoring workflow](change-authoring-workflow.md) — verified product change loop (unit-focused → area-focused review → commit); [§ quality standards](change-authoring-workflow.md#quality-standards); [§ validation evidence (blocking)](change-authoring-workflow.md#validation-evidence-blocking)
 * [Iteration vocabulary](iteration-vocabulary.md) — work type, tier, and queue field identifiers

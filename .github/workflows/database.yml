@@ -4,21 +4,17 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'Gemfile*'
       - '.github/workflows/database.yml'
       - 'FirebaseDatabaseUI/**'
       - 'test.sh'
-      - 'FirebaseDatabaseUI.podspec'
       - 'Package.swift'
       - 'Package.resolved'
   pull_request:
     branches: [ main ]
     paths:
-      - 'Gemfile*'
       - '.github/workflows/database.yml'
       - 'FirebaseDatabaseUI/**'
       - 'test.sh'
-      - 'FirebaseDatabaseUI.podspec'
       - 'Package.swift'
       - 'Package.resolved'
 
@@ -51,12 +47,8 @@ jobs:
           command: xcodebuild -downloadPlatform iOS
       - name: Setup
         run: |
-          cd FirebaseDatabaseUI
-          gem install bundler
-          bundle install
           gem install xcpretty
-          bundle exec pod install --repo-update
-      - name: Build
+      - name: Test
         run: |
           ./test.sh FirebaseDatabaseUI
   spm:
@@ -85,30 +77,4 @@ jobs:
           xcodebuild -list
       - name: Build
         run: |
-          xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator  -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro'
-  pod:
-    name: pod lib lint
-    runs-on: macos-15
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # Ignored since the GITHUB_TOKEN needs to be persisted for this workflow.
-          persist-credentials: true # zizmor: ignore[artipacked]
-      - name: Select Xcode version
-        run: |
-          sudo xcode-select -switch /Applications/Xcode_26.2.app/Contents/Developer
-      - name: Install simulators in case they are missing.
-        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
-        with:
-          timeout_minutes: 15
-          max_attempts: 5
-          retry_wait_seconds: 120
-          continue_on_error: true
-          command: xcodebuild -downloadPlatform iOS
-      - name: Setup
-        run: gem install bundler; bundle install
-      - name: Build
-        run: |
-          bundle exec pod lib lint FirebaseDatabaseUI.podspec
+          xcodebuild -scheme FirebaseDatabaseUI -sdk iphonesimulator -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro'
