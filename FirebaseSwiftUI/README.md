@@ -1229,7 +1229,7 @@ public func withFacebookSignIn(_ provider: FacebookProviderSwift? = nil) -> Auth
 Enables Sign in with Facebook authentication and will register a Facebook button that is rendered in AuthPickerView (default Views) or can be rendered in custom Views by calling `AuthService.renderButtons()`.
 
 **Parameters:**
-- `provider`: An optional `FacebookProviderSwift(scopes:)` instance, for requesting scopes other than the default `["email", "public_profile"]`. If not provided, a default instance is created.
+- `provider`: An optional `FacebookProviderSwift` instance, for requesting scopes other than the default `["email", "public_profile"]`. If not provided, a default instance is created.
 
 FirebaseUI uses Facebook Limited Login unless the user has authorized App Tracking Transparency, in which case it uses classic login. It reads the authorization status once, when the provider is created by `withFacebookSignIn()` or `FacebookProviderSwift(scopes:)`, and never shows the App Tracking Transparency prompt itself. For classic login, add `NSUserTrackingUsageDescription` to `Info.plist` and request tracking authorization before the provider is created. If the user allows tracking later, classic login applies the next time the provider is created, such as on the next launch.
 
