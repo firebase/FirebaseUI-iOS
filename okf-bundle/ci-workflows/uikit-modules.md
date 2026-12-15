@@ -2,7 +2,7 @@
 type: Reference
 title: UIKit modules CI
 description: Job shape for Database, Firestore, and Storage UI GitHub Actions workflows.
-tags: [ci, database, firestore, storage, cocoapods, spm]
+tags: [ci, database, firestore, storage, spm]
 timestamp: 2026-07-31T00:00:00Z
 ---
 
@@ -14,15 +14,14 @@ Workflows (same job shape):
 * [`.github/workflows/firestore.yml`](../../.github/workflows/firestore.yml)
 * [`.github/workflows/storage.yml`](../../.github/workflows/storage.yml)
 
-Local mirror for the CocoaPods test job: [`./test.sh <Module>`](../../test.sh) after `bundle exec pod install` in the module directory — [running tests](../testing/running-tests.md#uikit-module-tests-cocoapods).
+Local mirror for the test job: [`./test.sh <Module>`](../../test.sh) from the repo root ([running tests](../testing/running-tests.md#uikit-module-tests)).
 
 ## Jobs (per module)
 
 | Job | What |
 |-----|------|
-| `xcodebuild` | In module dir: Bundler + `pod install --repo-update`, then repo-root `./test.sh <Module>` |
+| `xcodebuild` | Repo-root `./test.sh <Module>`: `FirebaseUI-Package` scheme, `-only-testing:<Module>Tests` |
 | `spm` | Repo-root `xcodebuild -scheme <Module> -sdk iphonesimulator` with CI destination |
-| `pod` | `bundle exec pod lib lint <Module>.podspec` |
 
 ## Environment
 
@@ -34,8 +33,8 @@ Local mirror for the CocoaPods test job: [`./test.sh <Module>`](../../test.sh) a
 
 ## Path filters
 
-Each workflow watches its `Firebase<Module>UI/**`, podspec, `test.sh`, `Package.swift` / `Package.resolved`, Gemfile, and its workflow file.
+Each workflow watches its `Firebase<Module>UI/**`, `test.sh`, `Package.swift` / `Package.resolved`, and its workflow file.
 
-## Dual-path reminder
+## Test vs product build
 
-A green `xcodebuild` CocoaPods job does **not** prove the SPM product compiles (and vice versa). Agents must satisfy the [distribution path gate](../testing/running-tests.md#distribution-path-gate-blocking) when shared sources change.
+The `xcodebuild` job builds the module through its test target; the `spm` job builds the product scheme on its own. Agents must satisfy the [distribution path gate](../testing/running-tests.md#distribution-path-gate-blocking) when module sources change.
