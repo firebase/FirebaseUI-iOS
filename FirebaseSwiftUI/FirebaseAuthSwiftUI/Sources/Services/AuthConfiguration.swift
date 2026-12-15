@@ -68,4 +68,17 @@ public struct AuthConfiguration {
     self.allowedSecondFactors = allowedSecondFactors
     self.mfaIssuer = mfaIssuer
   }
+
+  /// Whether the auth sheet's close button is disabled in `state`. Closing while
+  /// `authenticationState` is `.authenticating` would lose that sign-in's result or error with
+  /// the sheet.
+  static func blocksClosing(while state: AuthenticationState) -> Bool {
+    state == .authenticating
+  }
+
+  /// Whether the auth sheet blocks swipe to dismiss in `state`: when the app turned it off with
+  /// ``interactiveDismissEnabled``, and whenever ``blocksClosing(while:)`` holds.
+  func blocksInteractiveDismiss(while state: AuthenticationState) -> Bool {
+    !interactiveDismissEnabled || Self.blocksClosing(while: state)
+  }
 }

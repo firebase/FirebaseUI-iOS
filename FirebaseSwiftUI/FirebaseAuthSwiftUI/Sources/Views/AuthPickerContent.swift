@@ -99,11 +99,9 @@ public struct AuthPickerContent<
           LegacySignInRecoveryView()
             .environment(authService)
         }
-        // Also blocked while a sign-in is in flight, so its result or error isn't lost with the
-        // sheet.
         .interactiveDismissDisabled(
-          !authService.configuration.interactiveDismissEnabled
-            || authService.authenticationState == .authenticating
+          authService.configuration
+            .blocksInteractiveDismiss(while: authService.authenticationState)
         )
         // Close pushed sign-in screens however the user got signed in, including email links
         // and account conflicts the library resolves by signing in for them.
@@ -227,6 +225,10 @@ public struct AuthPickerContent<
     }
   }
 
+  private var isClosingBlocked: Bool {
+    AuthConfiguration.blocksClosing(while: authService.authenticationState)
+  }
+
   @ToolbarContentBuilder
   private var toolbar: some ToolbarContent {
     ToolbarItem(placement: .topBarTrailing) {
@@ -235,8 +237,10 @@ public struct AuthPickerContent<
           authService.isPresented = false
         } label: {
           Image(systemName: "xmark")
-            .foregroundStyle(Color(UIColor.label))
         }
+        // A tint, not a foreground color, so SwiftUI still dims the button while disabled.
+        .tint(.primary)
+        .disabled(isClosingBlocked)
       }
     }
   }
