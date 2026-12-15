@@ -872,6 +872,9 @@ public extension AuthService {
         try handleErrorWithConflictCheck(error: error, credential: credential)
       }
     }
+    // The auth listener may not have reported the new user yet; without it the state would
+    // drop to signed out until it does.
+    currentUser = auth.currentUser
     updateAuthenticationState()
     // Track that user signed in with email link
     isEmailLinkSignIn = true
@@ -1133,6 +1136,8 @@ public extension AuthService {
       _ = try await whileAuthenticating {
         try await resolver.resolveSignIn(with: assertion)
       }
+      // Don't wait for the auth listener to report the user, as in email-link sign-in.
+      currentUser = auth.currentUser
       updateAuthenticationState()
 
       // Clear MFA resolution state

@@ -114,7 +114,8 @@ struct AuthenticatingStateTests {
     // listener may report the user before the sign-in call returns.
     let signingIn = states.drop { $0 != .authenticating }
     #expect([[.authenticating], [.authenticating, .authenticated]].contains(Array(signingIn)))
-    try await waitForStateChange { service.authenticationState == .authenticated }
+    // Signed in as soon as the call returns, without waiting for the listener.
+    #expect(service.authenticationState == .authenticated)
     try await service.signOut()
   }
 
@@ -204,7 +205,7 @@ struct AuthenticatingStateTests {
     #expect(resolved.error == nil)
     // The auth listener may report the user before the sign-in call returns.
     #expect([[.authenticating], [.authenticating, .authenticated]].contains(resolved.states))
-    try await waitForStateChange { service.authenticationState == .authenticated }
+    #expect(service.authenticationState == .authenticated)
     try await service.signOut()
   }
 
