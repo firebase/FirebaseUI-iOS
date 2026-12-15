@@ -99,7 +99,7 @@ let authService = AuthService()
   .withEmailSignIn()
 ```
 
-Sign-up only asks for an email and password by default. To also ask for a name and save it as the account's display name, pass `requireDisplayName: true`. To let only existing accounts sign in, pass `allowNewEmailAccounts: false`, which hides the sign-up option:
+Sign-up only asks for an email and password by default. To also ask for a name and save it as the account's display name, pass `requireDisplayName: true`. To turn off email and password sign-up, pass `allowNewEmailAccounts: false`, which hides the sign-up option. Email links and other providers can still create accounts:
 
 ```swift
 let authService = AuthService()
@@ -117,6 +117,9 @@ To use passwordless email link sign-in:
 Then configure `ActionCodeSettings` and pass it into `AuthConfiguration` and register the provider:
 
 ```swift
+import FirebaseAuth
+import FirebaseAuthSwiftUI
+
 let actionCodeSettings = ActionCodeSettings()
 actionCodeSettings.handleCodeInApp = true
 actionCodeSettings.url = URL(string: "https://yourapp.firebaseapp.com")
@@ -135,7 +138,7 @@ let authService = AuthService(configuration: configuration)
   .withEmailLinkSignIn()
 ```
 
-When a link is opened on a different device from the one that requested it, `AuthPickerView` asks the user to confirm their email address before signing in. In custom views, the link is stored in `authService.pendingEmailLink`; finish with `authService.confirmEmailLinkSignIn(email:)`. To only accept links on the device that requested them, use `.withEmailLinkSignIn(forceSameDevice: true)`.
+When a link is opened on a different device from the one that requested it, `AuthPickerView` asks the user to confirm their email address before signing in. In custom views, `handleSignInLink(url:)` stores the link in `authService.pendingEmailLink` and still throws `AuthServiceError.invalidEmailLink`, so check `pendingEmailLink` when you catch the error, ask for the email address, then call `authService.confirmEmailLinkSignIn(email:)`. Call `authService.cancelEmailLinkConfirmation()` if the user gives up. To only accept links on the device that requested them, use `.withEmailLinkSignIn(forceSameDevice: true)`.
 
 ### Apple
 
@@ -178,7 +181,7 @@ To use Facebook Login:
 5. Enable Keychain Sharing in Xcode.
 6. Initialize the Facebook SDK at launch, as shown in `Handle provider callbacks` below.
 
-FirebaseUI uses Facebook Limited Login when the user hasn't authorized App Tracking Transparency, and classic login when they have.
+FirebaseUI uses Facebook Limited Login unless the user has authorized App Tracking Transparency, in which case it uses classic login. It reads the authorization status once, when `.withFacebookSignIn()` creates the provider, and never asks for it. For classic login, add `NSUserTrackingUsageDescription` to `Info.plist` and request tracking authorization before you create the `AuthService`.
 
 Then register the provider:
 
@@ -248,13 +251,13 @@ let authService = AuthService()
 
 ### Handle provider callbacks
 
-If you use Google Sign-In, Facebook Login, or phone authentication, merge the following imports and methods into the same `AppDelegate` you use for `FirebaseApp.configure()`. Keep only the parts for the providers you use. Email links need no `AppDelegate` code: `AuthPickerView` handles them through `onOpenURL`.
+If you use Google Sign-In, Facebook Login, or phone authentication, merge the following imports and methods into the same `AppDelegate` you use for `FirebaseApp.configure()`. Keep only the parts, and the imports, commented for the providers you use. Email links need no `AppDelegate` code: `AuthPickerView` handles them through `onOpenURL`.
 
 ```swift
-import FacebookCore
+import FacebookCore // Facebook Login
 import FirebaseAuth
 import FirebaseCore
-import GoogleSignIn
+import GoogleSignIn // Google Sign-In
 import UIKit
 
 class AppDelegate: NSObject, UIApplicationDelegate {
@@ -303,10 +306,12 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     open url: URL,
     options: [UIApplication.OpenURLOptionsKey: Any] = [:]
   ) -> Bool {
+    // Phone authentication (reCAPTCHA fallback)
     if Auth.auth().canHandle(url) {
       return true
     }
 
+    // Facebook Login
     if ApplicationDelegate.shared.application(
       app,
       open: url,
@@ -316,7 +321,12 @@ class AppDelegate: NSObject, UIApplicationDelegate {
       return true
     }
 
-    return GIDSignIn.sharedInstance.handle(url)
+    // Google Sign-In
+    if GIDSignIn.sharedInstance.handle(url) {
+      return true
+    }
+
+    return false
   }
 }
 ```
@@ -456,7 +466,7 @@ If you want a fully custom experience, build your own views and call methods suc
 - `authService.signInWithPhoneNumber(verificationID:verificationCode:)`
 - `authService.triggerSignIn(for:)`, to start sign-in with one of `authService.registeredProviders` without rendering its button
 
-Most sign-in methods return a `SignInOutcome`: `.signedIn` when sign-in finished, or `.mfaRequired` when the user must complete a second factor first.
+`signIn(_:)`, `signIn(email:password:)` and `createUser(email:password:displayName:)` return a `SignInOutcome`: `.signedIn` when sign-in finished, or `.mfaRequired` when the user must complete a second factor first. `triggerSignIn(for:)` returns an optional outcome, which is `nil` for providers that start a flow of screens instead, such as phone sign-in.
 
 You can also register your own provider button by conforming to `AuthProviderUI` and calling `authService.registerProvider(providerWithButton:)`. See [Usage with Custom Views](https://github.com/firebase/FirebaseUI-iOS/blob/main/FirebaseSwiftUI/README.md#usage-with-custom-views).
 
