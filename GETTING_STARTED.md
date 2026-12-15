@@ -25,7 +25,7 @@ FirebaseUI authentication is now delivered as Swift Package Manager packages for
    - `FirebasePhoneAuthSwiftUI`
    - `FirebaseTwitterSwiftUI`
    - `FirebaseOAuthSwiftUI`
-5. Make sure your app targets iOS 17 or later and builds with Swift 6.0 or later.
+5. Make sure your app targets iOS 17 or later and builds with Xcode 26.2 (Swift 6.2) or later.
 
 Then configure Firebase when your app launches:
 
@@ -181,7 +181,7 @@ To use Facebook Login:
 5. Enable Keychain Sharing in Xcode.
 6. Initialize the Facebook SDK at launch, as shown in `Handle provider callbacks` below.
 
-FirebaseUI uses Facebook Limited Login unless the user has authorized App Tracking Transparency, in which case it uses classic login. It reads the authorization status once, when `.withFacebookSignIn()` creates the provider, and never asks for it. For classic login, add `NSUserTrackingUsageDescription` to `Info.plist` and request tracking authorization before you create the `AuthService`.
+FirebaseUI uses Facebook Limited Login unless the user has authorized App Tracking Transparency, in which case it uses classic login. It reads the authorization status once, when `.withFacebookSignIn()` creates the provider, and never shows the App Tracking Transparency prompt itself. For classic login, add `NSUserTrackingUsageDescription` to `Info.plist` and request tracking authorization before `.withFacebookSignIn()` runs. If the user allows tracking later, classic login applies the next time the provider is created, such as on the next launch.
 
 Then register the provider:
 
