@@ -27,4 +27,6 @@
 - Fixed sending a phone verification code showing no progress.
 - Fixed the phone, email, password recovery and MFA actions accepting taps while their input is invalid or an action is in flight.
 - Fixed password recovery failures being dropped instead of shown.
+- Fixed the auth sheet not showing Authenticating... during email-link sign-in, MFA resolution, a provider's own sign-in UI and the legacy recovery lookup.
 - Selecting a provider that is neither credential-based nor an `AuthProviderAction` now reports an error instead of doing nothing.
+- Allow `facebook-ios-sdk` 19.
