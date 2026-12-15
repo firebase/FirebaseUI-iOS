@@ -1229,7 +1229,9 @@ public func withFacebookSignIn(_ provider: FacebookProviderSwift? = nil) -> Auth
 Enables Sign in with Facebook authentication and will register a Facebook button that is rendered in AuthPickerView (default Views) or can be rendered in custom Views by calling `AuthService.renderButtons()`.
 
 **Parameters:**
-- `provider`: An optional instance of `FacebookProviderSwift()` for classic login or `FacebookProviderSwift(useClassicLogin: false)` for limited login. If not provided, a default instance with classic login will be created.
+- `provider`: An optional `FacebookProviderSwift(scopes:)` instance, for requesting scopes other than the default `["email", "public_profile"]`. If not provided, a default instance is created.
+
+FirebaseUI uses Facebook Limited Login unless the user has authorized App Tracking Transparency, in which case it uses classic login. It reads the authorization status once, when the provider is created, and never asks for it. For classic login, add `NSUserTrackingUsageDescription` to `Info.plist` and request tracking authorization before you create the `AuthService`.
 
 **Example:**
 
