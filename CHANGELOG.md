@@ -1,6 +1,7 @@
 ## 17.0.0
 
 - **Breaking:** Remove CocoaPods support. Install with Swift Package Manager instead.
+- **Breaking:** `AuthConfiguration.interactiveDismissEnabled` now works as named, so with the default `true` users can swipe the auth sheet away. Pass `interactiveDismissEnabled: false` to keep it from being dismissed, for example for mandatory sign-in with `shouldHideCancelButton: true`.
 - **Breaking:** `AuthView` gains `signIn` and `signUp` cases, shown as `SignInView` and `SignUpView`, so a custom first screen can open separate sign-in and sign-up screens. An exhaustive `switch` over `AuthView` needs new branches or a `default:`.
 - **Breaking:** `AuthServiceError` gains `multiFactorReauthenticationRequired(MFARequired)`, so an exhaustive `switch` over `AuthServiceError` needs a new case. `reauthenticate(with:)` and `reauthenticate(context:)` throw it instead of Firebase's raw `secondFactorRequired` error.
 - Add SwiftUI auth theming with `AuthTextFieldStyle`, `AuthCTAButtonStyle` and `AuthTypography`, set with `.authTextFieldStyle(_:)`, `.authCTAButtonStyle(_:)` and `.authTypography(_:)` and carried to every screen in the auth sheet. Apply the typography to your own text with `.authFont(_:weight:)`. Unset values keep the default look and leave an app's own `.font`, `.tint` and `.buttonBorderShape` in place.
