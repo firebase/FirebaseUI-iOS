@@ -27,3 +27,6 @@ didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 }
 
 @end
+
+@implementation FUISceneDelegate
+@end

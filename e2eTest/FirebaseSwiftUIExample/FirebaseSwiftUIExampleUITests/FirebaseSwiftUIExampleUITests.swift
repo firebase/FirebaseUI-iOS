@@ -169,6 +169,12 @@ final class FirebaseSwiftUIExampleUITests: XCTestCase {
       signOutButton.waitForExistence(timeout: 10),
       "Sign-Out button should exist and be visible"
     )
+    // The sign-in transition and the dismissed alert can still cover the button right after it
+    // appears.
+    XCTAssertTrue(
+      waitForElementToBecomeHittable(signOutButton, timeout: 10),
+      "Sign-Out button should be hittable"
+    )
 
     signOutButton.tap()
     XCTAssertTrue(
@@ -193,6 +199,12 @@ final class FirebaseSwiftUIExampleUITests: XCTestCase {
 
     let passwordRecoveryBackButton = app.navigationBars.buttons.element(boundBy: 0)
     XCTAssertTrue(passwordRecoveryBackButton.exists, "Password back button should exist")
+    // The push transition can leave the back button without a hit point right after the view
+    // appears.
+    XCTAssertTrue(
+      waitForElementToBecomeHittable(passwordRecoveryBackButton, timeout: 10),
+      "Password back button should be hittable"
+    )
     passwordRecoveryBackButton.tap()
 
     let signInButton2 = app.buttons["sign-in-button"]
@@ -219,12 +231,18 @@ final class FirebaseSwiftUIExampleUITests: XCTestCase {
 
     let emailLinkBackButton = app.navigationBars.buttons.element(boundBy: 0)
     XCTAssertTrue(emailLinkBackButton.exists, "Email link back button should exist")
+    // The push transition can leave the back button without a hit point right after the view
+    // appears.
+    XCTAssertTrue(
+      waitForElementToBecomeHittable(emailLinkBackButton, timeout: 10),
+      "Email link back button should be hittable"
+    )
     emailLinkBackButton.tap()
 
     let signInButton3 = app.buttons["sign-in-button"]
     XCTAssertTrue(
       signInButton3.waitForExistence(timeout: 10),
-      "Sign-In button should exist after pressing password recovery back button"
+      "Sign-In button should exist after pressing email link back button"
     )
   }
 

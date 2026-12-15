@@ -33,9 +33,9 @@ A fresh simulator spends minutes on first-boot data migration. `ui-tests` runs `
 
 | Variable / pin | Value |
 |----------------|-------|
-| `XCODE_VERSION` | `26.2` |
-| `IOS_SIMULATOR_DEVICE` | `iPhone 17 Pro` |
-| Runner | `macos-26` |
+| `XCODE_VERSION` | `27.2` |
+| `IOS_SIMULATOR_DEVICE` | `iPhone 18 Pro` |
+| Runner | `xcode-27` |
 | Emulator project (script default) | `flutterfire-e2e-tests` |
 | Emulator port probe | `http://localhost:9099` |
 

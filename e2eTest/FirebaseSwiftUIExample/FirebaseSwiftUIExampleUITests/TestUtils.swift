@@ -42,6 +42,20 @@ func createEmail() -> String {
   }
 }
 
+/// Taps "Not Now" on the system "Save Password?" prompt if it is on screen, without waiting
+/// for it.
+///
+/// The prompt follows a password sign-in by a few seconds, or by well over ten on a busy CI
+/// simulator, so it can land on a later screen after `dismissAlert` has stopped waiting. It
+/// covers the whole app, and nothing under it is hittable until it is dismissed.
+@MainActor @discardableResult
+func dismissSavePasswordPromptIfPresent(app: XCUIApplication) -> Bool {
+  let notNowButton = app.buttons["Not Now"].firstMatch
+  guard notNowButton.exists else { return false }
+  notNowButton.tap()
+  return true
+}
+
 // MARK: - Text Input Helpers
 
 @MainActor func waitForFieldValue(_ field: XCUIElement,
@@ -184,12 +198,15 @@ private let pasteTimeout: TimeInterval = 10
 
 @MainActor func waitForElementToBecomeHittable(_ element: XCUIElement,
                                                timeout: TimeInterval = 5) -> Bool {
+  let app = XCUIApplication()
   let deadline = Date().addingTimeInterval(timeout)
 
   while Date() < deadline {
     if element.isHittable {
       return true
     }
+    // A late "Save Password?" prompt would keep the element unhittable for the whole wait.
+    dismissSavePasswordPromptIfPresent(app: app)
     RunLoop.current.run(until: Date().addingTimeInterval(0.1))
   }
 
