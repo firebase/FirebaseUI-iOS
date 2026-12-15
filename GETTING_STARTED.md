@@ -251,7 +251,7 @@ let authService = AuthService()
 
 ### Handle provider callbacks
 
-If you use Google Sign-In, Facebook Login, or phone authentication, merge the following imports and methods into the same `AppDelegate` you use for `FirebaseApp.configure()`. Keep only the parts, and the imports, commented for the providers you use. Email links need no `AppDelegate` code: `AuthPickerView` handles them through `onOpenURL`.
+If you use Google Sign-In, Facebook Login, or phone authentication, merge the following imports and methods into the same `AppDelegate` you use for `FirebaseApp.configure()`. Keep only the parts (and imports) commented for the providers you use. Email links need no `AppDelegate` code: `AuthPickerView` handles them through `onOpenURL`.
 
 ```swift
 import FacebookCore // Facebook Login
@@ -438,8 +438,6 @@ Use `AuthConfiguration` to configure behavior such as:
 
 ```swift
 let configuration = AuthConfiguration(
-  shouldHideCancelButton: true,
-  interactiveDismissEnabled: false,
   shouldAutoUpgradeAnonymousUsers: true,
   customStringsBundle: .main,
   tosUrl: URL(string: "https://example.com/terms"),
@@ -451,6 +449,15 @@ let configuration = AuthConfiguration(
 ```
 
 See [AuthConfiguration](https://github.com/firebase/FirebaseUI-iOS/blob/main/FirebaseSwiftUI/README.md#authconfiguration) for every option.
+
+For mandatory sign-in, where users must sign in before they can use your app, hide the cancel button and turn off swipe to dismiss so users can't close the sign-in sheet themselves:
+
+```swift
+let configuration = AuthConfiguration(
+  shouldHideCancelButton: true,
+  interactiveDismissEnabled: false
+)
+```
 
 To restyle or partly replace the default views, theme them with `.authTypography(_:)`, `.authTextFieldStyle(_:)` and `.authCTAButtonStyle(_:)`, swap in your own screens with the `AuthPickerView` content slots (`.pickerContent`, `.pickerDestination` and `.signedInContent`), and replace the reauthentication prompts with `.reauthContent`, while `AuthService` keeps handling navigation, MFA and account conflicts. See [Customizing Default Views](https://github.com/firebase/FirebaseUI-iOS/blob/main/FirebaseSwiftUI/README.md#customizing-default-views).
 
