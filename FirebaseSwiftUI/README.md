@@ -1057,8 +1057,8 @@ public struct AuthConfiguration {
 |-----------|------|---------|-------------|
 | `logo` | `ImageResource?` | `nil` | Custom logo to display in the authentication UI. If not provided, the default Firebase logo is used. |
 | `languageCode` | `String?` | `nil` | Language code for localized strings (e.g., "en", "es", "fr"). If not provided, uses system language. |
-| `shouldHideCancelButton` | `Bool` | `false` | When `true`, hides the cancel button in auth flows, preventing users from dismissing the UI. Useful for mandatory authentication. |
-| `interactiveDismissEnabled` | `Bool` | `true` | When `false`, prevents users from dismissing auth sheets by swiping down. |
+| `shouldHideCancelButton` | `Bool` | `false` | When `true`, hides the cancel button in auth flows. For mandatory authentication, also set `interactiveDismissEnabled` to `false` so users can't swipe the auth sheet away. |
+| `interactiveDismissEnabled` | `Bool` | `true` | When `false`, prevents users from dismissing the auth sheet by swiping down. |
 | `shouldAutoUpgradeAnonymousUsers` | `Bool` | `false` | When `true`, automatically links anonymous user accounts with new sign-in credentials, preserving any data associated with the anonymous session. |
 | `customStringsBundle` | `Bundle?` | `nil` | Custom bundle for string localizations. Allows you to override default strings with your own translations. |
 | `tosUrl` | `URL?` | `nil` | URL to your Terms of Service. When both `tosUrl` and `privacyPolicyUrl` are set, links are displayed in the auth UI. |

@@ -19,7 +19,11 @@ import SwiftUI
 public struct AuthConfiguration {
   public let logo: ImageResource?
   public let languageCode: String?
+  /// Hides the close button on the auth sheet. Users can still swipe the sheet away unless
+  /// ``interactiveDismissEnabled`` is also `false`.
   public let shouldHideCancelButton: Bool
+  /// Whether users can swipe down to dismiss the auth sheet. Defaults to `true`. For mandatory
+  /// sign-in, set this to `false` along with ``shouldHideCancelButton``.
   public let interactiveDismissEnabled: Bool
   public let shouldAutoUpgradeAnonymousUsers: Bool
   public let legacyFetchSignInWithEmail: Bool

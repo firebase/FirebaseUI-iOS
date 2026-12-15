@@ -69,6 +69,8 @@ public struct AuthPickerContent<
       .sheet(isPresented: $authService.isPresented, onDismiss: {
         authService.navigator.clear()
         authService.clearEmailLinkHandoff()
+        // A sheet swiped away mid-MFA drops the second-factor challenge it left behind.
+        authService.discardMFAResolution()
       }) {
         @Bindable var navigator = authService.navigator
         NavigationStack(path: $navigator.routes) {
@@ -97,7 +99,12 @@ public struct AuthPickerContent<
           LegacySignInRecoveryView()
             .environment(authService)
         }
-        .interactiveDismissDisabled(authService.configuration.interactiveDismissEnabled)
+        // Also blocked while a sign-in is in flight, so its result or error isn't lost with the
+        // sheet.
+        .interactiveDismissDisabled(
+          !authService.configuration.interactiveDismissEnabled
+            || authService.authenticationState == .authenticating
+        )
         // Close pushed sign-in screens however the user got signed in, including email links
         // and account conflicts the library resolves by signing in for them.
         .onChange(of: authService.authenticationState) { _, state in
