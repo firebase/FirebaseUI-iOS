@@ -348,9 +348,11 @@ public final class AuthService {
   }
 
   public func signIn(_ provider: CredentialAuthProviderSwift) async throws -> SignInOutcome {
-    let credential = try await provider.createAuthCredential()
-    let result = try await signIn(credentials: credential)
-    return result
+    // The provider's own sign-in UI, and the user cancelling it, are part of signing in.
+    try await whileAuthenticating {
+      let credential = try await provider.createAuthCredential()
+      return try await signIn(credentials: credential)
+    }
   }
 
   public func signOut() async throws {
@@ -402,7 +404,7 @@ public final class AuthService {
         return try await handleAutoUpgradeAnonymousUser(credentials: credentials)
       } else {
         let result = try await auth.signIn(with: credentials)
-        updateAuthenticationState()
+        refreshAuthenticationState()
         return .signedIn(result)
       }
     } catch let error as NSError {
@@ -576,10 +578,16 @@ public extension AuthService {
     do {
       return try await signIn(credentials: credential)
     } catch {
-      if await tryPresentLegacySignInRecovery(
-        email: email,
-        attemptedProviderId: EmailAuthProviderID
-      ) {
+      // `signIn(credentials:)` has reset the state; keep signing in while recovery looks up the
+      // address's sign-in methods.
+      let presented = await whileAuthenticating {
+        await tryPresentLegacySignInRecovery(
+          email: email,
+          attemptedProviderId: EmailAuthProviderID
+        )
+      }
+      updateAuthenticationState()
+      if presented {
         throw AuthServiceError.legacySignInRecoveryPresented
       }
       throw error
@@ -638,7 +646,7 @@ public extension AuthService {
     // sign-in; the auth listener may report it first, and `saveDisplayName` republishes
     // `currentUser` so views reading the name update. Throwing here would report a failed
     // sign-up for an account that exists, so a failed save is only logged.
-    defer { updateAuthenticationState() }
+    defer { refreshAuthenticationState() }
     if let user = result?.user {
       do {
         try await saveDisplayName(displayName, to: user)
@@ -849,20 +857,22 @@ public extension AuthService {
                                    link: String,
                                    anonymousUserID: String?) async throws {
     let credential = EmailAuthProvider.credential(withEmail: email, link: link)
-    do {
-      if let anonymousUserID, shouldHandleAnonymousUpgrade,
-         anonymousUserID == currentUser?.uid {
-        _ = try await handleAutoUpgradeAnonymousUser(credentials: credential)
-      } else {
-        _ = try await auth.signIn(withEmail: email, link: link)
+    try await whileAuthenticating {
+      do {
+        if let anonymousUserID, shouldHandleAnonymousUpgrade,
+           anonymousUserID == currentUser?.uid {
+          _ = try await handleAutoUpgradeAnonymousUser(credentials: credential)
+        } else {
+          _ = try await auth.signIn(withEmail: email, link: link)
+        }
+      } catch {
+        // Possible conflicts from auth.signIn(withEmail:link:):
+        // - accountExistsWithDifferentCredential: account exists with different provider
+        // - credentialAlreadyInUse: credential is already linked to another account
+        try handleErrorWithConflictCheck(error: error, credential: credential)
       }
-    } catch {
-      // Possible conflicts from auth.signIn(withEmail:link:):
-      // - accountExistsWithDifferentCredential: account exists with different provider
-      // - credentialAlreadyInUse: credential is already linked to another account
-      try handleErrorWithConflictCheck(error: error, credential: credential)
     }
-    updateAuthenticationState()
+    refreshAuthenticationState()
     // Track that user signed in with email link
     isEmailLinkSignIn = true
     emailLink = nil
@@ -1119,8 +1129,11 @@ public extension AuthService {
     }
 
     do {
-      _ = try await resolver.resolveSignIn(with: assertion)
-      updateAuthenticationState()
+      // Reauthentication resolves a second factor too; a signed-in user stays signed in.
+      _ = try await whileAuthenticating {
+        try await resolver.resolveSignIn(with: assertion)
+      }
+      refreshAuthenticationState()
 
       // Clear MFA resolution state
       currentMFAResolver = nil
@@ -1276,6 +1289,31 @@ extension AuthService {
     }
   }
 
+  /// Updates ``authenticationState`` from `auth.currentUser` after a sign-in succeeds. The auth
+  /// listener may not have reported the new user yet, and without it the state would drop to
+  /// signed out until it does.
+  func refreshAuthenticationState() {
+    currentUser = auth.currentUser
+    updateAuthenticationState()
+  }
+
+  /// Runs `work` as ``AuthenticationState/authenticating`` when nobody is signed in, so the
+  /// sheet shows its progress overlay and stays open until the result or error arrives. If
+  /// `work` throws, the state goes back to match ``currentUser``; if it returns, `work` is
+  /// expected to have set it. A signed-in user, such as one reauthenticating, is left as is.
+  func whileAuthenticating<T>(_ work: () async throws -> T) async rethrows -> T {
+    guard authenticationState != .authenticated else {
+      return try await work()
+    }
+    authenticationState = .authenticating
+    do {
+      return try await work()
+    } catch {
+      updateAuthenticationState()
+      throw error
+    }
+  }
+
   /// Drops the resolver of an abandoned second-factor challenge, so a later
   /// `resolveSmsChallenge` or `resolveSignIn` cannot act on it
   func discardMFAResolution() {
@@ -1297,7 +1335,7 @@ private extension AuthService {
     }
     do {
       let result = try await currentUser?.link(with: credentials)
-      updateAuthenticationState()
+      refreshAuthenticationState()
       return .signedIn(result)
     } catch {
       throw error
