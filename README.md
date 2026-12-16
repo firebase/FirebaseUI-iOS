@@ -12,7 +12,7 @@ FirebaseUI clients are also available for [Android](https://github.com/firebase/
 
 ## Installing FirebaseUI for iOS
 
-FirebaseUI supports iOS 17.0+ and Xcode 26.2+.
+FirebaseUI supports iOS 17.0+ and Xcode 15+. 
 
 ### Swift Package Manager
 
