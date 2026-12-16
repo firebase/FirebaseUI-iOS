@@ -32,7 +32,7 @@
 ### Platform Requirements
 
 - **Minimum iOS Version**: iOS 17+
-- **Swift Version**: Swift 6.0+
+- **Swift Version**: Swift 6.2+ (Xcode 26.2+)
 
 ---
 
