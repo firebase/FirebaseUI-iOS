@@ -404,7 +404,7 @@ public final class AuthService {
         return try await handleAutoUpgradeAnonymousUser(credentials: credentials)
       } else {
         let result = try await auth.signIn(with: credentials)
-        updateAuthenticationState()
+        refreshAuthenticationState()
         return .signedIn(result)
       }
     } catch let error as NSError {
@@ -646,7 +646,7 @@ public extension AuthService {
     // sign-in; the auth listener may report it first, and `saveDisplayName` republishes
     // `currentUser` so views reading the name update. Throwing here would report a failed
     // sign-up for an account that exists, so a failed save is only logged.
-    defer { updateAuthenticationState() }
+    defer { refreshAuthenticationState() }
     if let user = result?.user {
       do {
         try await saveDisplayName(displayName, to: user)
@@ -872,10 +872,7 @@ public extension AuthService {
         try handleErrorWithConflictCheck(error: error, credential: credential)
       }
     }
-    // The auth listener may not have reported the new user yet; without it the state would
-    // drop to signed out until it does.
-    currentUser = auth.currentUser
-    updateAuthenticationState()
+    refreshAuthenticationState()
     // Track that user signed in with email link
     isEmailLinkSignIn = true
     emailLink = nil
@@ -1136,9 +1133,7 @@ public extension AuthService {
       _ = try await whileAuthenticating {
         try await resolver.resolveSignIn(with: assertion)
       }
-      // Don't wait for the auth listener to report the user, as in email-link sign-in.
-      currentUser = auth.currentUser
-      updateAuthenticationState()
+      refreshAuthenticationState()
 
       // Clear MFA resolution state
       currentMFAResolver = nil
@@ -1294,6 +1289,14 @@ extension AuthService {
     }
   }
 
+  /// Updates ``authenticationState`` from `auth.currentUser` after a sign-in succeeds. The auth
+  /// listener may not have reported the new user yet, and without it the state would drop to
+  /// signed out until it does.
+  func refreshAuthenticationState() {
+    currentUser = auth.currentUser
+    updateAuthenticationState()
+  }
+
   /// Runs `work` as ``AuthenticationState/authenticating`` when nobody is signed in, so the
   /// sheet shows its progress overlay and stays open until the result or error arrives. If
   /// `work` throws, the state goes back to match ``currentUser``; if it returns, `work` is
@@ -1332,7 +1335,7 @@ private extension AuthService {
     }
     do {
       let result = try await currentUser?.link(with: credentials)
-      updateAuthenticationState()
+      refreshAuthenticationState()
       return .signedIn(result)
     } catch {
       throw error

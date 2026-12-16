@@ -120,6 +120,25 @@ struct AuthenticatingStateTests {
   }
 
   @Test
+  func passwordSignUpAndSignInAreSignedInOnReturn() async throws {
+    let service = try await makeService()
+    let email = createEmail()
+
+    // Signed in as soon as each call returns, without waiting for the listener.
+    try await service.createUser(email: email, password: kPassword)
+    #expect(service.authenticationState == .authenticated)
+    try await service.signOut()
+
+    let (states, error) = await recordStates(of: service) {
+      _ = try await service.signIn(email: email, password: kPassword)
+    }
+    #expect(error == nil)
+    #expect(states.first == .authenticating)
+    #expect(service.authenticationState == .authenticated)
+    try await service.signOut()
+  }
+
+  @Test
   func failedEmailLinkConfirmationIsAuthenticatingThenSignedOut() async throws {
     let settings = makeEmailLinkActionCodeSettings()
     let service = try await makeService(
