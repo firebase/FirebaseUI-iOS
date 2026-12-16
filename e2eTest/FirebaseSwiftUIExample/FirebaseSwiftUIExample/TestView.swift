@@ -45,6 +45,9 @@ struct TestView: View {
     let legacyFetchSignInEnabled = ProcessInfo.processInfo.arguments.contains(
       "--legacy-fetch-sign-in-enabled"
     )
+    let interactiveDismissEnabled = !ProcessInfo.processInfo.arguments.contains(
+      "--interactive-dismiss-disabled"
+    )
 
     let actionCodeSettings = ActionCodeSettings()
     actionCodeSettings.handleCodeInApp = true
@@ -53,6 +56,7 @@ struct TestView: View {
     actionCodeSettings.linkDomain = "flutterfire-e2e-tests.firebaseapp.com"
     actionCodeSettings.setIOSBundleID(Bundle.main.bundleIdentifier!)
     let configuration = AuthConfiguration(
+      interactiveDismissEnabled: interactiveDismissEnabled,
       legacyFetchSignInWithEmail: legacyFetchSignInEnabled,
       tosUrl: URL(string: "https://example.com/tos"),
       privacyPolicyUrl: URL(string: "https://example.com/privacy"),

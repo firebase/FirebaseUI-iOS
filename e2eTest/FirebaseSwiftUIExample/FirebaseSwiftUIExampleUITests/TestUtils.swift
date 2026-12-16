@@ -15,7 +15,8 @@ func createEmail() -> String {
 @MainActor func createTestApp(mfaEnabled: Bool = false,
                               legacyFetchSignInEnabled: Bool = false,
                               customPicker: Bool = false,
-                              requireDisplayName: Bool = false) -> XCUIApplication {
+                              requireDisplayName: Bool = false,
+                              interactiveDismissEnabled: Bool = true) -> XCUIApplication {
   let app = XCUIApplication()
   app.launchArguments.append("--test-view-enabled")
   if customPicker {
@@ -29,6 +30,9 @@ func createEmail() -> String {
   }
   if requireDisplayName {
     app.launchArguments.append("--require-display-name")
+  }
+  if !interactiveDismissEnabled {
+    app.launchArguments.append("--interactive-dismiss-disabled")
   }
   return app
 }
