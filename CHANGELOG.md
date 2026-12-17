@@ -28,5 +28,8 @@
 - Fixed the phone, email, password recovery and MFA actions accepting taps while their input is invalid or an action is in flight.
 - Fixed password recovery failures being dropped instead of shown.
 - Fixed the auth sheet not showing Authenticating... during email-link sign-in, MFA resolution, a provider's own sign-in UI and the legacy recovery lookup.
+- The auth sheet can't be closed, by swipe or the close button, while a sign-in is in progress.
+- `authenticationState` is `.authenticated` as soon as a sign-in call returns, instead of briefly dropping to `.unauthenticated` until the auth listener catches up.
 - Selecting a provider that is neither credential-based nor an `AuthProviderAction` now reports an error instead of doing nothing.
 - Allow `facebook-ios-sdk` 19.
+- Document the customization APIs in the SwiftUI README and getting started guide, and add a full-customization example covering every auth screen to the SwiftUI sample.
