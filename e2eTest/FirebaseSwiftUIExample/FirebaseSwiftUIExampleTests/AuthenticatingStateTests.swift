@@ -15,6 +15,7 @@
 import FirebaseAuth
 @testable import FirebaseAuthSwiftUI
 import Foundation
+import Observation
 import Testing
 
 private struct CancelledError: Error {}
@@ -31,36 +32,68 @@ private final class CancelledCredentialProvider: CredentialAuthProviderSwift {
   }
 }
 
+/// Records `service.authenticationState` from `start()` until `stop()`, without repeats. Each
+/// change is read on the main actor's next turn, so a change made in the same turn as `stop()`
+/// is not recorded.
 @MainActor
-private final class Flag {
-  var isSet = false
-}
+private final class StateRecorder {
+  private let service: AuthService
+  private(set) var states: [AuthenticationState] = []
+  private var isStopped = false
 
-/// Runs `work` and returns the ``AuthenticationState``s seen while it was in flight, without
-/// repeats. Whenever `work` waits on the network the main actor is free to look, so a state
-/// held across that wait can't be missed.
-@MainActor
-private func recordStates(of service: AuthService,
-                          during work: @escaping @MainActor @Sendable () async throws -> Void)
-  async -> (states: [AuthenticationState], error: Error?) {
-  var states: [AuthenticationState] = []
-  let finished = Flag()
-  let task = Task { @MainActor in
-    defer { finished.isSet = true }
-    try await work()
+  init(service: AuthService) {
+    self.service = service
   }
-  while true {
-    await Task.yield()
-    if finished.isSet { break }
+
+  func start() {
+    guard !isStopped else { return }
+    record()
+    track()
+  }
+
+  func stop() {
+    isStopped = true
+  }
+
+  private func record() {
     if states.last != service.authenticationState {
       states.append(service.authenticationState)
     }
   }
+
+  private func track() {
+    withObservationTracking {
+      _ = service.authenticationState
+    } onChange: { [weak self] in
+      Task { @MainActor in
+        guard let self, !self.isStopped else { return }
+        self.record()
+        self.track()
+      }
+    }
+  }
+}
+
+/// Runs `work` and returns the ``AuthenticationState``s seen while it was in flight, without
+/// repeats. A state held across a suspension in `work` can't be missed. Changes are observed
+/// rather than polled, because keeping the main actor busy starves the emulator requests on CI.
+@MainActor
+private func recordStates(of service: AuthService,
+                          during work: @escaping @MainActor @Sendable () async throws -> Void)
+  async -> (states: [AuthenticationState], error: Error?) {
+  let recorder = StateRecorder(service: service)
+  let task = Task { @MainActor in
+    defer { recorder.stop() }
+    try await work()
+  }
+  // Lets `work` run up to its first suspension, so the state it starts with is the first one seen.
+  await Task.yield()
+  recorder.start()
   do {
     try await task.value
-    return (states, nil)
+    return (recorder.states, nil)
   } catch {
-    return (states, error)
+    return (recorder.states, error)
   }
 }
 
